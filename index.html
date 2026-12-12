@@ -243,6 +243,29 @@
   .proj-tags span{font-size:11.5px;color:var(--text-dim);border:1px solid var(--border-soft);padding:3px 8px;border-radius:2px;font-family:'JetBrains Mono',monospace;}
   .proj-link{font-size:13px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--text-dim);white-space:nowrap;}
   .proj-link:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* project cards: ringkasan + poin + angka kunci */
+  .proj-card p.proj-sum{color:var(--text);font-size:15px;line-height:1.55;margin:0 0 12px;}
+  .proj-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px;}
+  .proj-list li{position:relative;padding-left:18px;color:var(--text-muted);font-size:14px;line-height:1.55;}
+  .proj-list li::before{content:"";position:absolute;left:0;top:.8em;width:9px;height:1px;background:var(--accent);}
+  .proj-stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;}
+  .proj-stats span{font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:2px;}
+  .proj-card .proj-thumb{align-self:start;padding:20px 0 20px 20px;background:none;}
+  .proj-card .proj-thumb img{height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top center;border-radius:6px;border:1px solid var(--border);transform-origin:center;}
+  .proj-card:hover .proj-thumb img{transform:none;}
+  @media (max-width:720px){.proj-card .proj-thumb{padding:16px 16px 0;}}
+  .more-head{font-size:17px;margin:44px 0 6px;}
+  .more-sub{margin:0 0 8px;font-size:14px;color:var(--text-dim);}
+  .mrow{display:grid;grid-template-columns:1fr auto;gap:10px 28px;padding:18px 0;border-top:1px solid var(--border-soft);align-items:start;}
+  .mrow h4{font-size:15.5px;margin:0 0 5px;font-weight:600;}
+  .mrow p{margin:0;color:var(--text-muted);font-size:14px;line-height:1.55;}
+  .mrow .proj-tags{margin-top:10px;}
+  .mrow-links{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+  @media (max-width:720px){
+    .mrow{grid-template-columns:1fr;}
+    .mrow-links{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:6px 18px;}
+  }
   .more-gh{margin:22px 0 0;font-size:14px;color:var(--text-dim);}
   .proj-note{font-size:12.5px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;}
 
@@ -531,276 +554,217 @@
     <div class="proj-grid">
 
       <div class="proj-card">
-        <div class="proj-thumb"><img src="assets/paper.webp" alt="Journal paper title page — Explainable Machine Learning for DDoS Attack Detection with Physical Network Validation" loading="lazy"></div>
+        <div class="proj-thumb"><img src="assets/nomadia.webp" alt="Nomadia storefront home page" loading="lazy"></div>
         <div class="proj-content">
-        <div class="proj-role">Machine Learning Researcher — First Author</div>
-        <h3>Explainable Machine Learning for DDoS Attack Detection with Physical Network Validation</h3>
-        <p>XGBoost vs Random Forest for DDoS detection, benchmarked on CIC‑DDoS2019 (XGBoost reached 99.99% accuracy, about 1.8M flows/second inference) and validated with a real‑time IDS prototype on a physical network. SHAP explains the predictions, and physical testing exposed a measurable false‑positive gap that offline accuracy hid.</p>
-        <div class="proj-foot">
-          <div class="proj-tags">
-            <span>Machine Learning</span><span>Explainable AI</span><span>XGBoost</span><span>Python</span>
+          <div class="proj-role">Full-Stack Developer — E-commerce</div>
+          <h3>Nomadia — eSIM, SIM &amp; Portable WiFi Store</h3>
+          <p class="proj-sum">Bilingual travel connectivity store with a full admin CMS, where one order can cover several countries, one plan per stop.</p>
+          <ul class="proj-list">
+            <li>A Hono REST API is the only gateway to PostgreSQL; prices and vouchers are computed server-side in one module shared by cart and checkout</li>
+            <li>iPaymu callbacks (currently in sandbox mode) are never trusted: each is re-verified, the amount must match, and processing is idempotent</li>
+            <li>Paid orders go through a transactional outbox to n8n with HMAC signing and retry, triggering email and Telegram notifications</li>
+            <li>Customer accounts with password or email code, plus an AI chat assistant</li>
+          </ul>
+          <div class="proj-stats"><span>440+ automated tests</span><span>Indonesian + English</span><span>Real PostgreSQL in tests</span></div>
+          <div class="proj-foot">
+            <div class="proj-tags"><span>Next.js</span><span>Hono</span><span>PostgreSQL</span><span>Docker</span><span>n8n</span></div>
+            <span class="proj-note">Source code is private</span>
           </div>
-          <a class="proj-link" href="https://journal.lenterailmu.com/index.php/josapen/article/view/131" target="_blank" rel="noopener">Read the paper &rarr;</a>
-        </div>
         </div>
       </div>
 
       <div class="proj-card">
         <div class="proj-thumb"><img src="assets/dragon-store.webp" alt="Dragon Store homepage — Point Blank top-up and character store" loading="lazy"></div>
         <div class="proj-content">
-        <div class="proj-role">Web Developer — E-commerce</div>
-        <h3>Dragon Store — Game Top‑Up &amp; Character Store Website</h3>
-        <p>Live in production and used by 2 stores. The admin dashboard showed 191 orders in 7 days, 132 of them paid, and 541 visitors (9–12 Dec 2026). Ported a PHP/MySQL store to Cloudflare Workers and D1, with QRIS and bank‑transfer payments, member wallets, VIP/reseller tiers, flash sales, vouchers, buyer reviews, Google login, and an admin panel with daily revenue, best sellers and a self‑built source tracker that stores no IP addresses. Payment gateways (Duitku and iPaymu, switchable from the admin panel; Tripay also supported), with callbacks re‑verified against the gateway. Orders are fulfilled automatically through the Digiflazz API. Fixed a stock concurrency bug with atomic per‑row claiming, and secured it with server‑side sessions, rate limiting, Cloudflare Turnstile, and automated tests.</p>
-        <div class="proj-foot">
-          <div class="proj-tags">
-            <span>Web Development</span><span>Payment Integration</span><span>Cloudflare Workers</span><span>JavaScript</span>
+          <div class="proj-role">Web Developer — E-commerce</div>
+          <h3>Dragon Store — Game Top-Up &amp; Character Store</h3>
+          <p class="proj-sum">Live in production and used by 2 stores. Ported from a PHP/MySQL store to Cloudflare Workers and D1.</p>
+          <ul class="proj-list">
+            <li>QRIS and bank transfer; Duitku and iPaymu switchable from the admin panel (Tripay also supported), callbacks re-verified against the gateway</li>
+            <li>Orders fulfilled automatically through the Digiflazz API</li>
+            <li>Member wallets, VIP/reseller tiers, flash sales, vouchers, buyer reviews and Google login</li>
+            <li>Admin sees daily revenue, best sellers and a self-built source tracker that stores no IP addresses</li>
+            <li>Fixed a stock concurrency bug with atomic per-row claiming; secured with server-side sessions, rate limiting, Cloudflare Turnstile and automated tests</li>
+          </ul>
+          <div class="proj-stats"><span>Live, 2 stores</span><span>191 orders in 7 days</span><span>132 paid</span><span>541 visitors (9–12 Dec 2026)</span></div>
+          <div class="proj-foot">
+            <div class="proj-tags"><span>Cloudflare Workers</span><span>D1</span><span>Payment Integration</span><span>JavaScript</span></div>
+            <a class="proj-link" href="https://dragonstorepb.com" target="_blank" rel="noopener">Live store &rarr;</a>
           </div>
-          <a class="proj-link" href="https://dragonstorepb.com" target="_blank" rel="noopener">Live store &rarr;</a>
-        </div>
         </div>
       </div>
 
       <div class="proj-card">
-        <div class="proj-thumb">
-          <img src="https://opengraph.githubassets.com/1/ansrazm/stockflow" alt="StockFlow project preview" loading="lazy" onerror="this.closest('.proj-card').classList.add('no-thumb')">
-        </div>
+        <div class="proj-thumb"><img src="assets/stockflow.webp" alt="StockFlow products screen" loading="lazy"></div>
         <div class="proj-content">
-          <div class="proj-role">Full‑Stack Developer — Personal Project</div>
+          <div class="proj-role">Full-Stack Developer — Personal Project</div>
           <h3>StockFlow — Inventory &amp; Sales Module</h3>
-          <p>Inventory and sales module with a Go (chi, pgx) REST API on PostgreSQL and a React + TypeScript frontend, run with Docker Compose. Orders are created atomically and are safe under concurrent requests, covered by backend race tests and Vitest frontend tests.</p>
+          <p class="proj-sum">Inventory and sales module with a Go REST API on PostgreSQL and a React + TypeScript frontend, run with Docker Compose.</p>
+          <ul class="proj-list">
+            <li>Go (chi, pgx) API; orders are created atomically</li>
+            <li>The stock guard lives inside a single UPDATE, so concurrent orders cannot oversell and a failed order changes nothing</li>
+            <li>Covered by backend race tests and Vitest frontend tests</li>
+          </ul>
+          <div class="proj-stats"><span>Race-tested</span><span>Docker Compose</span></div>
           <div class="proj-foot">
-            <div class="proj-tags">
-              <span>Go</span><span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>Docker</span>
-            </div>
+            <div class="proj-tags"><span>Go</span><span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>Docker</span></div>
             <a class="proj-link" href="https://github.com/ansrazm/stockflow" target="_blank" rel="noopener">View source &rarr;</a>
           </div>
         </div>
       </div>
 
       <div class="proj-card">
-        <div class="proj-thumb">
-          <img src="https://opengraph.githubassets.com/1/ansrazm/n8n-order-alert" alt="n8n Order Alert Webhook project preview" loading="lazy" onerror="this.closest('.proj-card').classList.add('no-thumb')">
-        </div>
+        <div class="proj-thumb"><img src="assets/paper.webp" alt="Journal paper title page — Explainable Machine Learning for DDoS Attack Detection with Physical Network Validation" loading="lazy"></div>
         <div class="proj-content">
-          <div class="proj-role">Automation — Personal Project</div>
-          <h3>n8n Order Alert Webhook</h3>
-          <p>Self‑hosted n8n workflow (Docker) that verifies HMAC‑SHA256 signatures on order webhooks, summarizes valid orders with an LLM (Claude API), and sends alerts to Telegram. Requests with a bad signature get a 401.</p>
+          <div class="proj-role">Machine Learning Researcher — First Author</div>
+          <h3>Explainable Machine Learning for DDoS Attack Detection with Physical Network Validation</h3>
+          <p class="proj-sum">First-author research paper, published in JOSAPEN 2026.</p>
+          <ul class="proj-list">
+            <li>XGBoost vs Random Forest benchmarked on CIC-DDoS2019</li>
+            <li>Validated with a real-time IDS prototype on a physical network</li>
+            <li>SHAP explains the predictions; physical testing exposed a measurable false-positive gap that offline accuracy hid</li>
+          </ul>
+          <div class="proj-stats"><span>99.99% accuracy (XGBoost)</span><span>~1.8M flows/second inference</span></div>
           <div class="proj-foot">
-            <div class="proj-tags">
-              <span>n8n</span><span>Webhooks</span><span>Claude API</span><span>Telegram</span><span>Docker</span>
-            </div>
-            <a class="proj-link" href="https://github.com/ansrazm/n8n-order-alert" target="_blank" rel="noopener">View source &rarr;</a>
+            <div class="proj-tags"><span>Machine Learning</span><span>Explainable AI</span><span>XGBoost</span><span>Python</span></div>
+            <a class="proj-link" href="https://journal.lenterailmu.com/index.php/josapen/article/view/131" target="_blank" rel="noopener">Read the paper &rarr;</a>
           </div>
         </div>
       </div>
 
       <div class="proj-card">
-        <div class="proj-thumb">
-          <img src="https://opengraph.githubassets.com/1/ansrazm/openclaw-telegram-assistant" alt="OpenClaw Telegram Assistant project preview" loading="lazy" onerror="this.closest('.proj-card').classList.add('no-thumb')">
-        </div>
+        <div class="proj-thumb"><img src="assets/trackpus.webp" alt="TRACK-PUS staff dashboard" loading="lazy"></div>
         <div class="proj-content">
-          <div class="proj-role">AI Agent — Personal Project</div>
-          <h3>OpenClaw Telegram Assistant</h3>
-          <p>Self‑hosted AI agent on Telegram using OpenClaw: local gateway, pairing‑only access so only approved accounts can talk to it, and a free‑tier model through OpenRouter. Setup steps and troubleshooting notes are documented in the repo.</p>
+          <div class="proj-role">Full-Stack Developer — Freelance, Public Health Services</div>
+          <h3>TRACK-PUS — Service Request Tracking for a Community Health Center</h3>
+          <p class="proj-sum">Request tracking for UPT Puskesmas Sungai Pakning, built on Google Sheets and Apps Script so the client pays for no separate hosting or database.</p>
+          <ul class="proj-list">
+            <li>Citizens file a request and follow it by tracking number through a five-step timeline, no sign-in needed</li>
+            <li>Service-time standard per request type, with overdue detection</li>
+            <li>Staff sign in with a PIN per role (admin, sub-division head, center head, agency head); the disposition sheet is generated digitally instead of on paper</li>
+            <li>Document upload to Google Drive, input sanitising against spreadsheet formula injection, and script locking so concurrent submissions get unique numbers</li>
+          </ul>
+          <div class="proj-stats"><span>Client project</span><span>No hosting bill</span></div>
           <div class="proj-foot">
-            <div class="proj-tags">
-              <span>OpenClaw</span><span>Telegram</span><span>OpenRouter</span><span>AI Agent</span>
-            </div>
-            <a class="proj-link" href="https://github.com/ansrazm/openclaw-telegram-assistant" target="_blank" rel="noopener">View source &rarr;</a>
+            <div class="proj-tags"><span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span><span>Web App</span></div>
+            <span class="proj-note">Private deployment for the client</span>
           </div>
         </div>
       </div>
 
       <div class="proj-card">
-        <div class="proj-thumb"><img src="assets/taqiyuddin.webp" alt="Taqiyuddin Amri website homepage — professional profile site for a chartered accountant" loading="lazy"></div>
+        <div class="proj-thumb"><img src="assets/dbchar.webp" alt="DB Char desktop app — character data table" loading="lazy"></div>
         <div class="proj-content">
-        <div class="proj-role">Web Developer — Professional Profile Site</div>
-        <h3>Profile Websites — Taqiyuddin Amri &amp; Nur Azlina, PhD</h3>
-        <p>Ordered by 2 clients. A profile and services website for a chartered accountant who serves SMEs, companies and government agencies, plus a profile site for a public‑sector accounting lecturer and consultant with a news section published from its own admin page. The accountant's site has four pages (home, services, expert team, contact) in Indonesian, with team profile modals and a contact form that sends the inquiry straight to WhatsApp. Mobile‑first, static, and deployed on Vercel.</p>
-        <div class="proj-foot">
-          <div class="proj-tags">
-            <span>Web Development</span><span>HTML / CSS / JS</span><span>Vercel</span>
-          </div>
-          <a class="proj-link" href="https://taqiyuddinamri.vercel.app" target="_blank" rel="noopener">Live site &rarr;</a>
-        </div>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-thumb">
-          <img src="https://opengraph.githubassets.com/1/ansrazm/node-react-dashboard" alt="Node React Dashboard project preview" loading="lazy" onerror="this.closest('.proj-card').classList.add('no-thumb')">
-        </div>
-        <div class="proj-content">
-          <div class="proj-role">Full‑Stack Developer — Personal Project</div>
-          <h3>Inventory Dashboard — Node.js &amp; React</h3>
-          <p>Inventory dashboard with a Node.js/Express REST API and React frontend: product CRUD, stock adjustments, transactions, and live statistics.</p>
+          <div class="proj-role">Desktop App Developer — Freelance</div>
+          <h3>DB Char — Inventory &amp; Sales Desktop App for a Game Store</h3>
+          <p class="proj-sum">Offline desktop app (Electron and SQLite) for tracking character accounts for sale, with buy and sell prices and a monthly recap of stock value and revenue.</p>
+          <ul class="proj-list">
+            <li>Two roles, admin and staff, enforced in the main process rather than only hidden in the UI</li>
+            <li>Staff entries stay pending until an admin verifies them; only verified items can be marked sold</li>
+            <li>User passwords hashed with scrypt; stored account credentials encrypted with the operating system keystore</li>
+            <li>GitHub Actions builds the Windows and Mac installers</li>
+          </ul>
+          <div class="proj-stats"><span>Windows + Mac</span><span>Client project</span></div>
           <div class="proj-foot">
-            <div class="proj-tags">
-              <span>React</span><span>Node.js</span><span>Express</span><span>REST API</span>
-            </div>
-            <a class="proj-link" href="https://github.com/ansrazm/node-react-dashboard" target="_blank" rel="noopener">View source &rarr;</a>
+            <div class="proj-tags"><span>Electron</span><span>SQLite</span><span>Role-based access</span><span>GitHub Actions</span></div>
+            <span class="proj-note">Desktop app delivered to the client</span>
           </div>
         </div>
       </div>
 
-      <div class="proj-card">
-        <div class="proj-thumb">
-          <img src="assets/ujian.webp" alt="Online Exam Platform exam page" loading="lazy">
-        </div>
-        <div class="proj-content">
-          <div class="proj-role">Web Developer — Online Exam System</div>
-          <h3>Online Exam Platform</h3>
-          <p>Already used in 10+ exams (midterms, finals, quizzes). Questions stay in Google Forms while the exam page keeps participants in place: leaving the page is logged as a violation, the second violation locks the exam, and only a supervisor can unlock it from the dashboard. Name, student ID and exam are pre‑filled in the form, session schedules are set from the dashboard, and participant and violation lists export to CSV.</p>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span>JavaScript</span><span>Google Apps Script</span><span>Google Forms</span><span>Vercel</span>
-            </div>
-            <a class="proj-link" href="https://ujian-unri.vercel.app" target="_blank" rel="noopener">Live demo &rarr;</a>
-          </div>
-        </div>
-      </div>
+    </div>
 
-      <div class="proj-card">
-        <div class="proj-thumb">
-          <img src="https://opengraph.githubassets.com/1/ansrazm/nomadia" alt="Nomadia project preview" loading="lazy" onerror="this.closest('.proj-card').classList.add('no-thumb')">
+    <h3 class="more-head">More projects</h3>
+    <p class="more-sub">Smaller builds, client sites and experiments.</p>
+    <div class="more-list">
+      <div class="mrow">
+        <div>
+          <h4>Online Exam Platform</h4>
+          <p>Exams stay in Google Forms while the exam page logs tab-leaving; the second violation locks the exam. Used in 10+ exams.</p>
+          <div class="proj-tags"><span>JavaScript</span><span>Apps Script</span><span>Google Forms</span><span>Vercel</span></div>
         </div>
-        <div class="proj-content">
-        <div class="proj-role">Full‑Stack Developer — E‑commerce</div>
-        <h3>Nomadia — eSIM, SIM &amp; Portable WiFi Store</h3>
-        <p>Bilingual (Indonesian and English) travel connectivity store where one order can cover several countries, one plan per stop. A Hono REST API is the only gateway to PostgreSQL, and prices and vouchers are computed server‑side in one module shared by cart and checkout. iPaymu (currently in sandbox mode) callbacks are never trusted: each one is re‑verified, the amount must match, and processing is idempotent. Paid orders go through a transactional outbox to n8n with HMAC signing and retry, triggering email and Telegram notifications. Includes an admin CMS, customer accounts (password or email code), an AI chat assistant, and 440+ automated tests on a real PostgreSQL.</p>
-        <div class="proj-foot">
-          <div class="proj-tags">
-            <span>Next.js</span><span>Hono</span><span>PostgreSQL</span><span>Docker</span><span>n8n</span>
-          </div>
-          <a class="proj-link" href="https://github.com/ansrazm/nomadia" target="_blank" rel="noopener">View source &rarr;</a>
-        </div>
-        </div>
+        <div class="mrow-links"><a class="proj-link" href="https://ujian-unri.vercel.app" target="_blank" rel="noopener">Live demo &rarr;</a></div>
       </div>
-
-      <div class="proj-card no-thumb">
-        <div class="proj-content">
-        <div class="proj-role">Full‑Stack Developer — Freelance, Public Health Services</div>
-        <h3>TRACK‑PUS — Service Request Tracking for a Community Health Center</h3>
-        <p>Request tracking system for UPT Puskesmas Sungai Pakning, built on Google Sheets and Apps Script so the client pays for no separate hosting or database. Citizens file a request and follow it by tracking number through a five‑step timeline, with a service‑time standard per request type and overdue detection. Staff sign in with a PIN per role (admin, sub‑division head, center head, agency head), update statuses and see a dashboard, and the disposition sheet is generated digitally instead of on paper. Includes document upload to Google Drive, input sanitising against spreadsheet formula injection, and script locking so concurrent submissions get unique numbers.</p>
-        <div class="proj-foot">
-          <div class="proj-tags">
-            <span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span><span>Web App</span>
-          </div>
-          <span class="proj-note">Private deployment for the client</span>
+      <div class="mrow">
+        <div>
+          <h4>Profile Websites</h4>
+          <p>Profile and services sites for a chartered accountant and an accounting lecturer, with a WhatsApp contact form and a news admin page. Ordered by 2 clients.</p>
+          <div class="proj-tags"><span>HTML / CSS / JS</span><span>Vercel</span></div>
         </div>
-        </div>
+        <div class="mrow-links"><a class="proj-link" href="https://taqiyuddinamri.vercel.app" target="_blank" rel="noopener">Taqiyuddin Amri &rarr;</a><a class="proj-link" href="https://nurazlina.vercel.app" target="_blank" rel="noopener">Nur Azlina, PhD &rarr;</a></div>
       </div>
-
-      <div class="proj-card no-thumb">
-        <div class="proj-content">
-        <div class="proj-role">Desktop App Developer — Freelance</div>
-        <h3>DB Char — Inventory &amp; Sales Desktop App for a Game Store</h3>
-        <p>Offline desktop app (Electron and SQLite) for tracking character accounts for sale, with buy and sell prices, a monthly recap of stock value and revenue, and two roles. Admin and staff permissions are enforced in the main process rather than only hidden in the UI. Staff entries stay pending until an admin verifies them, and only verified items can be marked sold. User passwords are hashed with scrypt, stored account credentials are encrypted with the operating system keystore, and GitHub Actions builds the Windows and Mac installers.</p>
-        <div class="proj-foot">
-          <div class="proj-tags">
-            <span>Electron</span><span>SQLite</span><span>Role‑based access</span><span>GitHub Actions</span>
-          </div>
-          <span class="proj-note">Desktop app delivered to the client</span>
+      <div class="mrow">
+        <div>
+          <h4>BUMDes Langgam Sako</h4>
+          <p>Batik and tenun online store for a village-owned enterprise, with WhatsApp ordering. Live for 3 years; registered copyright No. 001598305 (one of six co-creators).</p>
+          <div class="proj-tags"><span>WordPress</span><span>WooCommerce</span></div>
         </div>
-        </div>
+        <div class="mrow-links"><span class="proj-note">Hosting and domain have since expired</span></div>
       </div>
-
-      <div class="proj-card">
-        <div class="proj-thumb"><img src="assets/kaskantor.webp" alt="KasKantor summary screen — cash in and out tracking" loading="lazy"></div>
-        <div class="proj-content">
-        <div class="proj-role">Full‑Stack Developer — Internal Tool</div>
-        <h3>KasKantor — Office Cash Tracking</h3>
-        <p>Cash in and out tracking with admin, cashier and viewer roles, monthly reports, an audit trail, login rate limiting and a JSON REST API.</p>
-        <div class="proj-foot">
-          <div class="proj-tags">
-            <span>CodeIgniter 4</span><span>PHP</span><span>MySQL</span><span>REST API</span>
-          </div>
-          <a class="proj-link" href="https://azmcode.vercel.app/en/#lain" target="_blank" rel="noopener">Screens on azmcode &rarr;</a>
+      <div class="mrow">
+        <div>
+          <h4>KasKantor</h4>
+          <p>Office cash in and out tracking with admin, cashier and viewer roles, monthly reports, an audit trail, login rate limiting and a JSON REST API.</p>
+          <div class="proj-tags"><span>CodeIgniter 4</span><span>PHP</span><span>MySQL</span><span>REST API</span></div>
         </div>
-        </div>
+        <div class="mrow-links"><a class="proj-link" href="https://azmcode.vercel.app/en/#lain" target="_blank" rel="noopener">Screens &rarr;</a></div>
       </div>
-
-      <div class="proj-card">
-        <div class="proj-thumb"><img src="assets/logwatch.webp" alt="logwatch CLI output flagging suspicious IPs" loading="lazy"></div>
-        <div class="proj-content">
-        <div class="proj-role">Security Tooling — Personal Project</div>
-        <h3>logwatch — Log Burst Detector</h3>
-        <p>A small CLI that reads nginx or SSH logs and flags IPs sending bursts of requests or failed logins, using a per‑IP sliding window. Zero dependencies, text or JSON output.</p>
-        <div class="proj-foot">
-          <div class="proj-tags">
-            <span>Rust</span><span>CLI</span><span>Zero dependencies</span>
-          </div>
-          <a class="proj-link" href="https://azmcode.vercel.app/en/#lain" target="_blank" rel="noopener">Screens on azmcode &rarr;</a>
+      <div class="mrow">
+        <div>
+          <h4>logwatch</h4>
+          <p>Rust CLI that reads nginx or SSH logs and flags IPs sending bursts of requests or failed logins, using a per-IP sliding window. Zero dependencies.</p>
+          <div class="proj-tags"><span>Rust</span><span>CLI</span><span>Security</span></div>
         </div>
-        </div>
+        <div class="mrow-links"><a class="proj-link" href="https://azmcode.vercel.app/en/#lain" target="_blank" rel="noopener">Demo &rarr;</a></div>
       </div>
-
-      <div class="proj-card">
-        <div class="proj-thumb">
-          <img src="https://opengraph.githubassets.com/1/ansrazm/dropgate" alt="dropgate project preview" loading="lazy" onerror="this.closest('.proj-card').classList.add('no-thumb')">
+      <div class="mrow">
+        <div>
+          <h4>dropgate</h4>
+          <p>Flash-sale claim API in Go: PostgreSQL for atomic claims, MongoDB for the event log. Race-tested.</p>
+          <div class="proj-tags"><span>Go</span><span>PostgreSQL</span><span>MongoDB</span></div>
         </div>
-        <div class="proj-content">
-          <div class="proj-role">Backend Developer — Personal Project</div>
-          <h3>dropgate — Flash‑Sale Claim API</h3>
-          <p>Flash‑sale claim API in Go: PostgreSQL for atomic claims, MongoDB for the event log. Race‑tested.</p>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span>Go</span><span>PostgreSQL</span><span>MongoDB</span>
-            </div>
-            <a class="proj-link" href="https://github.com/ansrazm/dropgate" target="_blank" rel="noopener">View source &rarr;</a>
-          </div>
-        </div>
+        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/dropgate" target="_blank" rel="noopener">View source &rarr;</a></div>
       </div>
-
-      <div class="proj-card">
-        <div class="proj-thumb">
-          <img src="https://opengraph.githubassets.com/1/ansrazm/owasp-rag-assistant" alt="OWASP RAG Assistant project preview" loading="lazy" onerror="this.closest('.proj-card').classList.add('no-thumb')">
+      <div class="mrow">
+        <div>
+          <h4>OWASP RAG Assistant</h4>
+          <p>OWASP Q&amp;A with retrieval-augmented generation, using FastAPI, ChromaDB and MLflow tracking.</p>
+          <div class="proj-tags"><span>Python</span><span>FastAPI</span><span>ChromaDB</span><span>MLflow</span></div>
         </div>
-        <div class="proj-content">
-          <div class="proj-role">AI / Security — Personal Project</div>
-          <h3>OWASP RAG Assistant</h3>
-          <p>OWASP Q&amp;A with retrieval‑augmented generation, using FastAPI, ChromaDB and MLflow tracking.</p>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span>Python</span><span>FastAPI</span><span>ChromaDB</span><span>MLflow</span>
-            </div>
-            <a class="proj-link" href="https://github.com/ansrazm/owasp-rag-assistant" target="_blank" rel="noopener">View source &rarr;</a>
-          </div>
-        </div>
+        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/owasp-rag-assistant" target="_blank" rel="noopener">View source &rarr;</a></div>
       </div>
-
-      <div class="proj-card">
-        <div class="proj-thumb">
-          <img src="https://opengraph.githubassets.com/1/ansrazm/billiard-cctv-qr-poc" alt="Billiard CCTV QR project preview" loading="lazy" onerror="this.closest('.proj-card').classList.add('no-thumb')">
+      <div class="mrow">
+        <div>
+          <h4>n8n Order Alert Webhook</h4>
+          <p>Self-hosted n8n workflow that verifies HMAC-SHA256 order webhooks, summarizes valid orders with an LLM (Claude API) and alerts via Telegram. A bad signature gets a 401.</p>
+          <div class="proj-tags"><span>n8n</span><span>Webhooks</span><span>Claude API</span><span>Docker</span></div>
         </div>
-        <div class="proj-content">
-          <div class="proj-role">Proof of Concept — Personal Project</div>
-          <h3>Billiard CCTV QR Access</h3>
-          <p>Proof of concept: QR‑code access with time‑limited tokens and auto cut‑off for live CCTV streams on billiard tables. Client‑side demo; the production plan uses MediaMTX and server‑side token validation.</p>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span>HTML</span><span>QR</span><span>Proof of concept</span>
-            </div>
-            <a class="proj-link" href="https://github.com/ansrazm/billiard-cctv-qr-poc" target="_blank" rel="noopener">View source &rarr;</a>
-          </div>
-        </div>
+        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/n8n-order-alert" target="_blank" rel="noopener">View source &rarr;</a></div>
       </div>
-
-      <div class="proj-card">
-        <div class="proj-thumb"><img src="assets/bumdes.webp" alt="BUMDes Langgam Sako online store — batik and tenun products" loading="lazy"></div>
-        <div class="proj-content">
-        <div class="proj-role">Full‑Stack Developer — Freelance</div>
-        <h3>BUMDes Langgam Sako — Batik E‑commerce Website</h3>
-        <p>Company‑profile and online store for a village‑owned batik enterprise in Bengkalis, built on WordPress and WooCommerce with direct WhatsApp ordering, a gallery and a news section. The site was live for 3 years, including hosting and custom domain setup. Registered as a computer program with Indonesia’s Ministry of Law (Kemenkum), No. 001598305, as one of six co‑creators.</p>
-        <div class="proj-foot">
-          <div class="proj-tags">
-            <span>WordPress</span><span>WooCommerce</span><span>Web Development</span><span>Copyright registered</span>
-          </div>
-          <span class="proj-note">Hosting and domain have since expired</span>
+      <div class="mrow">
+        <div>
+          <h4>OpenClaw Telegram Assistant</h4>
+          <p>Self-hosted AI agent on Telegram with pairing-only access, so only approved accounts can talk to it.</p>
+          <div class="proj-tags"><span>OpenClaw</span><span>Telegram</span><span>OpenRouter</span></div>
         </div>
-        </div>
+        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/openclaw-telegram-assistant" target="_blank" rel="noopener">View source &rarr;</a></div>
       </div>
-
+      <div class="mrow">
+        <div>
+          <h4>Inventory Dashboard</h4>
+          <p>Node.js/Express REST API with a React frontend: product CRUD, stock adjustments, transactions and live statistics.</p>
+          <div class="proj-tags"><span>React</span><span>Node.js</span><span>Express</span></div>
+        </div>
+        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/node-react-dashboard" target="_blank" rel="noopener">View source &rarr;</a></div>
+      </div>
+      <div class="mrow">
+        <div>
+          <h4>Billiard CCTV QR Access</h4>
+          <p>Proof of concept: QR-code access with time-limited tokens and auto cut-off for live CCTV streams on billiard tables.</p>
+          <div class="proj-tags"><span>HTML</span><span>QR</span><span>Proof of concept</span></div>
+        </div>
+        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/billiard-cctv-qr-poc" target="_blank" rel="noopener">View source &rarr;</a></div>
+      </div>
     </div>
 
     <p class="more-gh">Want to see more code? Browse all repositories on <a class="proj-link" href="https://github.com/ansrazm" target="_blank" rel="noopener">github.com/ansrazm &rarr;</a></p>
@@ -937,7 +901,7 @@
 
     if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     document.documentElement.classList.add('js');
-    const sel='.section-head,#about p,.tl-item,.skill-group,.proj-card,.cert-list,.edu-card,#contact h2,#contact p,.contact-row';
+    const sel='.section-head,#about p,.tl-item,.skill-group,.proj-card,.mrow,.cert-list,.edu-card,#contact h2,#contact p,.contact-row';
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
     $$(sel).forEach(el=>{
       el.classList.add('rv');
