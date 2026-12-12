@@ -255,6 +255,10 @@
   .proj-card .proj-thumb img{height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top center;border-radius:6px;border:1px solid var(--border);transform-origin:center;}
   .proj-card:hover .proj-thumb img{transform:none;}
   @media (max-width:720px){.proj-card .proj-thumb{padding:16px 16px 0;}}
+  .proj-img-link{display:block;}
+  .proj-title-link{color:inherit;text-decoration:none;}
+  .proj-title-link:hover,.proj-card:hover .proj-title-link{color:var(--accent);}
+  .proj-img-link:focus-visible,.proj-title-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
   .more-head{font-size:17px;margin:44px 0 6px;}
   .more-sub{margin:0 0 8px;font-size:14px;color:var(--text-dim);}
   .mrow{display:grid;grid-template-columns:1fr auto;gap:10px 28px;padding:18px 0;border-top:1px solid var(--border-soft);align-items:start;}
@@ -574,10 +578,10 @@
       </div>
 
       <div class="proj-card">
-        <div class="proj-thumb"><img src="assets/dragon-store.webp" alt="Dragon Store homepage — Point Blank top-up and character store" loading="lazy"></div>
+        <div class="proj-thumb"><a class="proj-img-link" href="https://dragonstorepb.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/dragon-store.webp" alt="Dragon Store homepage — Point Blank top-up and character store" loading="lazy"></a></div>
         <div class="proj-content">
           <div class="proj-role">Web Developer — E-commerce</div>
-          <h3>Dragon Store — Game Top-Up &amp; Character Store</h3>
+          <h3><a class="proj-title-link" href="https://dragonstorepb.com" target="_blank" rel="noopener">Dragon Store — Game Top-Up &amp; Character Store</a></h3>
           <p class="proj-sum">Live in production and used by 2 stores. Ported from a PHP/MySQL store to Cloudflare Workers and D1.</p>
           <ul class="proj-list">
             <li>QRIS and bank transfer; Duitku and iPaymu switchable from the admin panel (Tripay also supported), callbacks re-verified against the gateway</li>
@@ -597,7 +601,7 @@
       <div class="proj-card no-thumb">
         <div class="proj-content">
           <div class="proj-role">Web Developer — E-commerce</div>
-          <h3>XYZ Gaming Store — Point Blank Character &amp; GB Store</h3>
+          <h3><a class="proj-title-link" href="https://xyzgamingstore.com" target="_blank" rel="noopener">XYZ Gaming Store — Point Blank Character &amp; GB Store</a></h3>
           <p class="proj-sum">A running Point Blank store that is already selling: character accounts, GB services and cash top-ups, with members, wallet, automatic payments and an admin panel.</p>
           <ul class="proj-list">
             <li>Runs on Cloudflare Workers and D1, so there is no server to maintain</li>
@@ -614,10 +618,10 @@
       </div>
 
       <div class="proj-card">
-        <div class="proj-thumb"><img src="assets/stockflow.webp" alt="StockFlow products screen" loading="lazy"></div>
+        <div class="proj-thumb"><a class="proj-img-link" href="https://github.com/ansrazm/stockflow" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/stockflow.webp" alt="StockFlow products screen" loading="lazy"></a></div>
         <div class="proj-content">
           <div class="proj-role">Full-Stack Developer — Personal Project</div>
-          <h3>StockFlow — Inventory &amp; Sales Module</h3>
+          <h3><a class="proj-title-link" href="https://github.com/ansrazm/stockflow" target="_blank" rel="noopener">StockFlow — Inventory &amp; Sales Module</a></h3>
           <p class="proj-sum">Inventory and sales module with a Go REST API on PostgreSQL and a React + TypeScript frontend, run with Docker Compose.</p>
           <ul class="proj-list">
             <li>Go (chi, pgx) API; orders are created atomically</li>
@@ -633,10 +637,10 @@
       </div>
 
       <div class="proj-card">
-        <div class="proj-thumb"><img src="assets/paper.webp" alt="Journal paper title page — Explainable Machine Learning for DDoS Attack Detection with Physical Network Validation" loading="lazy"></div>
+        <div class="proj-thumb"><a class="proj-img-link" href="https://journal.lenterailmu.com/index.php/josapen/article/view/131" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/paper.webp" alt="Journal paper title page — Explainable Machine Learning for DDoS Attack Detection with Physical Network Validation" loading="lazy"></a></div>
         <div class="proj-content">
           <div class="proj-role">Machine Learning Researcher — First Author</div>
-          <h3>Explainable Machine Learning for DDoS Attack Detection with Physical Network Validation</h3>
+          <h3><a class="proj-title-link" href="https://journal.lenterailmu.com/index.php/josapen/article/view/131" target="_blank" rel="noopener">Explainable Machine Learning for DDoS Attack Detection with Physical Network Validation</a></h3>
           <p class="proj-sum">First-author research paper, published in JOSAPEN 2026.</p>
           <ul class="proj-list">
             <li>XGBoost vs Random Forest benchmarked on CIC-DDoS2019</li>
@@ -672,10 +676,10 @@
       </div>
 
       <div class="proj-card">
-        <div class="proj-thumb"><img src="assets/taqiyuddin.webp" alt="Taqiyuddin Amri profile website" loading="lazy"></div>
+        <div class="proj-thumb"><a class="proj-img-link" href="https://taqiyuddinamri.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/taqiyuddin.webp" alt="Taqiyuddin Amri profile website" loading="lazy"></a></div>
         <div class="proj-content">
           <div class="proj-role">Web Developer — Freelance, Profile Websites</div>
-          <h3>Profile Websites — Accountant &amp; Accounting Lecturer</h3>
+          <h3><a class="proj-title-link" href="https://taqiyuddinamri.vercel.app" target="_blank" rel="noopener">Profile Websites — Accountant &amp; Accounting Lecturer</a></h3>
           <p class="proj-sum">Two profile and services sites for a chartered accountant and a public-sector accounting lecturer, ordered by 2 clients.</p>
           <ul class="proj-list">
             <li>Taqiyuddin Amri: four pages with team profiles, and a contact form that opens WhatsApp with the message pre-filled</li>
