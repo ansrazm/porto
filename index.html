@@ -353,6 +353,23 @@
   #contact .contact-alt{margin:20px 0 0;font-size:14px;}
   #contact .contact-alt a{color:var(--text);text-decoration:underline;text-underline-offset:3px;}
 
+  /* language switch */
+  .lang{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;flex:none;}
+  .lang button{background:none;border:0;color:var(--text-dim);font:600 12px 'JetBrains Mono',monospace;letter-spacing:.04em;padding:7px 10px;cursor:pointer;transition:color .2s,background .2s;}
+  .lang button:hover{color:var(--text);}
+  .lang button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);}
+  .lang button:focus-visible{outline-offset:-2px;}
+  @media (min-width:961px){.navrow nav ul{gap:14px;}.navrow nav a{font-size:13.5px;}.navrow .name{margin-right:12px;}.navrow nav{margin-right:8px;}.lang button{padding:7px 9px;}}
+  @media (min-width:821px) and (max-width:960px){.navrow nav ul{gap:10px;}.navrow nav a{font-size:13px;}.navrow .name{margin-right:6px;}.nav-actions{gap:8px;}}
+  @media (max-width:440px){
+    .navrow{padding:14px 16px;}
+    .nav-actions{gap:8px;}
+    .lang button[aria-pressed=true]{display:none;} /* phones: one button, shows the language you can switch to */
+    .lang button{padding:7px 11px;}
+  }
+  @media (max-width:380px){.nav-studio svg{display:none;}.nav-studio{gap:6px;}}
+  @media print{.lang{display:none;}}
+
   footer{padding:28px 0 40px;color:var(--text-dim);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
 
   @media (max-width:820px){
@@ -430,16 +447,17 @@
     <a class="name" href="#top" aria-label="Azzam, back to top"><img class="mark-logo" src="assets/logo.webp" width="60" height="24" alt="" aria-hidden="true"><span>azzam<span class="dim">.dev</span></span></a>
     <nav id="mainNav">
       <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about" data-i="0">About</a></li>
+        <li><a href="#experience" data-i="1">Experience</a></li>
+        <li><a href="#skills" data-i="2">Skills</a></li>
+        <li><a href="#projects" data-i="3">Projects</a></li>
+        <li><a href="#certifications" data-i="4">Certifications</a></li>
+        <li><a href="#education" data-i="5">Education</a></li>
+        <li><a href="#contact" data-i="6">Contact</a></li>
       </ul>
     </nav>
     <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="id" aria-pressed="false" lang="id">ID</button><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button></div>
       <a class="nav-studio" href="https://azmcode.vercel.app/" target="_blank" rel="noopener" aria-label="Visit azmcode, my freelance studio (opens in a new tab)">azmcode<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
       <button class="navtoggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
     </div>
@@ -452,13 +470,13 @@
   <section class="hero" style="border-top:none;">
     <div class="hero-grid">
       <div>
-        <div class="status-line"><span class="dot"></span>Open to work — full‑time or freelance</div>
-        <p class="now-line">Currently working on <a href="https://xyzgamingstore.com" target="_blank" rel="noopener" aria-label="XYZ Gaming Store, opens in a new tab">XYZ Gaming Store &rarr;</a></p>
+        <div class="status-line" data-i="8"><span class="dot"></span>Open to work — full‑time or freelance</div>
+        <p class="now-line" data-i="9">Currently working on <a href="https://xyzgamingstore.com" target="_blank" rel="noopener" aria-label="XYZ Gaming Store, opens in a new tab">XYZ Gaming Store &rarr;</a></p>
         <h1>Azzam Anshori<br><span>Full‑Stack Developer</span></h1>
-        <p class="lede">Full‑stack development, APIs and automation, applied machine learning, and cybersecurity — based in Pekanbaru, Indonesia, open to relocating to Jakarta. Client web projects run through my studio, <a href="https://azmcode.vercel.app/" target="_blank" rel="noopener">azmcode</a>.</p>
+        <p class="lede" data-i="10">Full‑stack development, APIs and automation, applied machine learning, and cybersecurity — based in Pekanbaru, Indonesia, open to relocating to Jakarta. Client web projects run through my studio, <a href="https://azmcode.vercel.app/" target="_blank" rel="noopener">azmcode</a>.</p>
         <div class="cta-row">
-          <a href="#projects" class="btn btn-primary">View projects</a>
-          <a href="#contact" class="btn btn-ghost">Hire me</a>
+          <a href="#projects" class="btn btn-primary" data-i="11">View projects</a>
+          <a href="#contact" class="btn btn-ghost" data-i="12">Hire me</a>
           <a href="https://github.com/ansrazm" class="btn btn-ghost" target="_blank" rel="noopener" aria-label="GitHub profile, opens in a new tab"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
         </div>
       </div>
@@ -477,7 +495,7 @@
   <section class="stack" id="stack" aria-label="Tech stack">
     <div class="stack-head">
       <h2>Tech stack</h2>
-      <a href="#skills">All skills &darr;</a>
+      <a href="#skills" data-i="13">All skills &darr;</a>
     </div>
     <div class="stack-rows">
       <div class="stack-row"><ul><li style="--c:#3178C6"><svg aria-hidden="true"><use href="#i-typescript"/></svg><span>TypeScript</span></li><li style="--c:#F7DF1E"><svg aria-hidden="true"><use href="#i-javascript"/></svg><span>JavaScript</span></li><li style="--c:#5FA04E"><svg aria-hidden="true"><use href="#i-nodedotjs"/></svg><span>Node.js</span></li><li style="--c:#61DAFB"><svg aria-hidden="true"><use href="#i-react"/></svg><span>React</span></li><li style="--c:#E7E9EC"><svg aria-hidden="true"><use href="#i-nextdotjs"/></svg><span>Next.js</span></li><li style="--c:#E36002"><svg aria-hidden="true"><use href="#i-hono"/></svg><span>Hono</span></li><li style="--c:#E7E9EC"><svg aria-hidden="true"><use href="#i-express"/></svg><span>Express</span></li><li style="--c:#00ADD8"><svg aria-hidden="true"><use href="#i-go"/></svg><span>Go</span></li><li style="--c:#E7E9EC"><svg aria-hidden="true"><use href="#i-rust"/></svg><span>Rust</span></li><li style="--c:#777BB4"><svg aria-hidden="true"><use href="#i-php"/></svg><span>PHP</span></li><li style="--c:#EF4223"><svg aria-hidden="true"><use href="#i-codeigniter"/></svg><span>CodeIgniter</span></li><li style="--c:#21759B"><svg aria-hidden="true"><use href="#i-wordpress"/></svg><span>WordPress</span></li><li style="--c:#96588A"><svg aria-hidden="true"><use href="#i-woocommerce"/></svg><span>WooCommerce</span></li><li style="--c:#47848F"><svg aria-hidden="true"><use href="#i-electron"/></svg><span>Electron</span></li><li style="--c:#4285F4"><svg aria-hidden="true"><use href="#i-googleappsscript"/></svg><span>Apps Script</span></li></ul><ul aria-hidden="true"><li style="--c:#3178C6"><svg aria-hidden="true"><use href="#i-typescript"/></svg><span>TypeScript</span></li><li style="--c:#F7DF1E"><svg aria-hidden="true"><use href="#i-javascript"/></svg><span>JavaScript</span></li><li style="--c:#5FA04E"><svg aria-hidden="true"><use href="#i-nodedotjs"/></svg><span>Node.js</span></li><li style="--c:#61DAFB"><svg aria-hidden="true"><use href="#i-react"/></svg><span>React</span></li><li style="--c:#E7E9EC"><svg aria-hidden="true"><use href="#i-nextdotjs"/></svg><span>Next.js</span></li><li style="--c:#E36002"><svg aria-hidden="true"><use href="#i-hono"/></svg><span>Hono</span></li><li style="--c:#E7E9EC"><svg aria-hidden="true"><use href="#i-express"/></svg><span>Express</span></li><li style="--c:#00ADD8"><svg aria-hidden="true"><use href="#i-go"/></svg><span>Go</span></li><li style="--c:#E7E9EC"><svg aria-hidden="true"><use href="#i-rust"/></svg><span>Rust</span></li><li style="--c:#777BB4"><svg aria-hidden="true"><use href="#i-php"/></svg><span>PHP</span></li><li style="--c:#EF4223"><svg aria-hidden="true"><use href="#i-codeigniter"/></svg><span>CodeIgniter</span></li><li style="--c:#21759B"><svg aria-hidden="true"><use href="#i-wordpress"/></svg><span>WordPress</span></li><li style="--c:#96588A"><svg aria-hidden="true"><use href="#i-woocommerce"/></svg><span>WooCommerce</span></li><li style="--c:#47848F"><svg aria-hidden="true"><use href="#i-electron"/></svg><span>Electron</span></li><li style="--c:#4285F4"><svg aria-hidden="true"><use href="#i-googleappsscript"/></svg><span>Apps Script</span></li></ul></div>
@@ -488,77 +506,77 @@
   <!-- ABOUT -->
   <section id="about">
     <div class="section-head">
-      <h2>About</h2>
+      <h2 data-i="0">About</h2>
     </div>
     <div class="about-body">
-      <p>I'm an Informatics Engineering graduate (Universitas Riau, 2026) with about three years of freelance <strong>full‑stack development</strong>: Node.js, React, Go, REST APIs, and SQL. I build and run client web systems end to end, including an online store live in production with real transactions, payment webhooks, scheduled jobs, and automated tests. I also build <strong>automation and AI tooling</strong> — n8n workflows with LLM APIs and a self‑hosted OpenClaw agent on Telegram — and use Python, Scikit‑Learn, and XGBoost for applied machine learning.</p>
-      <p>My published research on explainable AI for DDoS detection combines machine learning with SHAP interpretability and real‑world network validation, reflecting the same security‑first, data‑driven mindset I bring to every project. I'm also a <strong>BNSP‑certified Junior Network Administrator</strong>, with a solid grounding in network infrastructure alongside my development work, and I apply the NIST Cybersecurity Framework for risk assessment and monitoring.</p>
-      <p>If you need a web system built, an API or automation workflow, a security assessment, or an ML‑driven solution backed by rigorous research — let's talk about how I can help.</p>
+      <p data-i="14">I'm an Informatics Engineering graduate (Universitas Riau, 2026) with about three years of freelance <strong>full‑stack development</strong>: Node.js, React, Go, REST APIs, and SQL. I build and run client web systems end to end, including an online store live in production with real transactions, payment webhooks, scheduled jobs, and automated tests. I also build <strong>automation and AI tooling</strong> — n8n workflows with LLM APIs and a self‑hosted OpenClaw agent on Telegram — and use Python, Scikit‑Learn, and XGBoost for applied machine learning.</p>
+      <p data-i="15">My published research on explainable AI for DDoS detection combines machine learning with SHAP interpretability and real‑world network validation, reflecting the same security‑first, data‑driven mindset I bring to every project. I'm also a <strong>BNSP‑certified Junior Network Administrator</strong>, with a solid grounding in network infrastructure alongside my development work, and I apply the NIST Cybersecurity Framework for risk assessment and monitoring.</p>
+      <p data-i="16">If you need a web system built, an API or automation workflow, a security assessment, or an ML‑driven solution backed by rigorous research — let's talk about how I can help.</p>
     </div>
   </section>
 
   <!-- EXPERIENCE -->
   <section id="experience">
     <div class="section-head">
-      <h2>Experience</h2>
+      <h2 data-i="1">Experience</h2>
       <button type="button" class="sec-toggle" data-toggle="experience" aria-controls="experience">Expand all</button>
     </div>
     <div class="timeline">
       <details class="tl-item" open>
         <summary>
           <div class="tl-head">
-          <span class="tl-role">Freelance Full‑Stack Developer</span>
-          <span class="tl-dates mono">Aug 2023 — Present</span>
+          <span class="tl-role" data-i="17">Freelance Full‑Stack Developer</span>
+          <span class="tl-dates mono" data-i="143">Aug 2023 — Present</span>
         </div>
-          <div class="tl-meta">Independent · Pekanbaru, Riau</div>
+          <div class="tl-meta" data-i="18">Independent · Pekanbaru, Riau</div>
           <span class="chev" aria-hidden="true"></span>
         </summary>
         <ul>
-          <li>Build, deploy, and maintain client web systems end to end, including hosting and custom domain setup, a production online store (Dragon Store), a profile website for a chartered accountant (Taqiyuddin Amri), and an online store for a village‑owned enterprise (BUMDes Langgam Sako)</li>
-          <li>Design REST APIs and integrate them with frontend services; debug and fix production issues</li>
-          <li>Apply rate limiting, webhook signature verification, upload validation, server‑side sessions, and automated tests</li>
+          <li data-i="19">Build, deploy, and maintain client web systems end to end, including hosting and custom domain setup, a production online store (Dragon Store), a profile website for a chartered accountant (Taqiyuddin Amri), and an online store for a village‑owned enterprise (BUMDes Langgam Sako)</li>
+          <li data-i="20">Design REST APIs and integrate them with frontend services; debug and fix production issues</li>
+          <li data-i="21">Apply rate limiting, webhook signature verification, upload validation, server‑side sessions, and automated tests</li>
         </ul>
       </details>
       <details class="tl-item">
         <summary>
           <div class="tl-head">
-          <span class="tl-role">IT Support / Accountant Assistant</span>
-          <span class="tl-dates mono">Dec 2024 — Present</span>
+          <span class="tl-role" data-i="22">IT Support / Accountant Assistant</span>
+          <span class="tl-dates mono" data-i="144">Dec 2024 — Present</span>
         </div>
-          <div class="tl-meta">PT. Eriadi Fatkhur Rokhman · Pekanbaru, Riau · Intern, then project‑based / on call</div>
+          <div class="tl-meta" data-i="23">PT. Eriadi Fatkhur Rokhman · Pekanbaru, Riau · Intern, then project‑based / on call</div>
           <span class="chev" aria-hidden="true"></span>
         </summary>
         <ul>
-          <li>Supported accounting workflows, including drafting SOPs and SPs for a city‑level government project</li>
-          <li>Developed draft company websites (not yet deployed)</li>
-          <li>Conducted security assessments on internal web applications, identifying and documenting 10+ vulnerabilities aligned with OWASP Top 10 standards</li>
-          <li>Served in a company secretary capacity</li>
+          <li data-i="24">Supported accounting workflows, including drafting SOPs and SPs for a city‑level government project</li>
+          <li data-i="25">Developed draft company websites (not yet deployed)</li>
+          <li data-i="26">Conducted security assessments on internal web applications, identifying and documenting 10+ vulnerabilities aligned with OWASP Top 10 standards</li>
+          <li data-i="27">Served in a company secretary capacity</li>
         </ul>
       </details>
       <details class="tl-item">
         <summary>
           <div class="tl-head">
-          <span class="tl-role">Technician Intern</span>
+          <span class="tl-role" data-i="28">Technician Intern</span>
           <span class="tl-dates mono">Jan 2024 — Feb 2024</span>
         </div>
           <div class="tl-meta">PT Triguna Akses Teknologi · Pekanbaru, Riau</div>
           <span class="chev" aria-hidden="true"></span>
         </summary>
         <ul>
-          <li>Worked across radio access and telecom infrastructure services, including IT device installation and network repair</li>
+          <li data-i="29">Worked across radio access and telecom infrastructure services, including IT device installation and network repair</li>
         </ul>
       </details>
       <details class="tl-item">
         <summary>
           <div class="tl-head">
-          <span class="tl-role">Independent Study — RHCSA / IBM AI &amp; Cybersecurity</span>
-          <span class="tl-dates mono">Aug 2023 — Dec 2023</span>
+          <span class="tl-role" data-i="30">Independent Study — RHCSA / IBM AI &amp; Cybersecurity</span>
+          <span class="tl-dates mono" data-i="145">Aug 2023 — Dec 2023</span>
         </div>
           <div class="tl-meta">Infinite Learning Indonesia (MSIB Kampus Merdeka) · Batam</div>
           <span class="chev" aria-hidden="true"></span>
         </summary>
         <ul>
-          <li>Certified independent study program on Red Hat Certified System Administrator, IBM AI &amp; Cybersecurity</li>
+          <li data-i="31">Certified independent study program on Red Hat Certified System Administrator, IBM AI &amp; Cybersecurity</li>
         </ul>
       </details>
     </div>
@@ -567,18 +585,18 @@
   <!-- SKILLS -->
   <section id="skills">
     <div class="section-head">
-      <h2>Skills</h2>
+      <h2 data-i="2">Skills</h2>
       <button type="button" class="sec-toggle" data-toggle="skills" aria-controls="skills">Expand all</button>
     </div>
     <details class="skill-group">
-      <summary><h3>Security &amp; Networking</h3><span class="cnt mono">6</span><span class="chev" aria-hidden="true"></span></summary>
+      <summary><h3 data-i="32">Security &amp; Networking</h3><span class="cnt mono">6</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="tag-row">
-        <span class="tag">Network Administration</span>
-        <span class="tag">Cybersecurity Monitoring</span>
+        <span class="tag" data-i="34">Network Administration</span>
+        <span class="tag" data-i="35">Cybersecurity Monitoring</span>
         <span class="tag">NIST Framework</span>
         <span class="tag">OWASP Top 10</span>
         <span class="tag">Red Hat Enterprise Linux</span>
-        <span class="tag">Vulnerability Assessment</span>
+        <span class="tag" data-i="36">Vulnerability Assessment</span>
       </div>
     </details>
     <details class="skill-group">
@@ -604,13 +622,13 @@
         <span class="tag">Go</span>
         <span class="tag">PHP</span>
         <span class="tag">TypeScript</span>
-        <span class="tag">REST API Design</span>
+        <span class="tag" data-i="37">REST API Design</span>
         <span class="tag">MySQL / SQL</span>
         <span class="tag">PostgreSQL</span>
         <span class="tag">Cloudflare D1</span>
         <span class="tag">Docker</span>
         <span class="tag">Webhooks</span>
-        <span class="tag">Automated Testing</span>
+        <span class="tag" data-i="38">Automated Testing</span>
         <span class="tag">Git / GitHub</span>
         <span class="tag">React</span>
         <span class="tag">Rust</span>
@@ -620,7 +638,7 @@
       </div>
     </details>
     <details class="skill-group">
-      <summary><h3>AI &amp; Automation</h3><span class="cnt mono">5</span><span class="chev" aria-hidden="true"></span></summary>
+      <summary><h3 data-i="33">AI &amp; Automation</h3><span class="cnt mono">5</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="tag-row">
         <span class="tag">LLM APIs (Claude, OpenAI, Gemini)</span>
         <span class="tag">n8n</span>
@@ -634,7 +652,7 @@
   <!-- PROJECTS -->
   <section id="projects">
     <div class="section-head">
-      <h2>Featured Work</h2>
+      <h2 data-i="7">Featured Work</h2>
     </div>
     <div class="proj-grid">
 
@@ -642,18 +660,18 @@
         <div class="proj-thumb"><img src="assets/nomadia.webp" alt="Nomadia storefront home page" loading="lazy"></div>
         <div class="proj-content">
           <div class="proj-role">Full-Stack Developer — E-commerce</div>
-          <h3>Nomadia — eSIM, SIM &amp; Portable WiFi Store</h3>
-          <p class="proj-sum">Bilingual travel connectivity store with a full admin CMS, where one order can cover several countries, one plan per stop.</p>
+          <h3 data-i="39">Nomadia — eSIM, SIM &amp; Portable WiFi Store</h3>
+          <p class="proj-sum" data-i="51">Bilingual travel connectivity store with a full admin CMS, where one order can cover several countries, one plan per stop.</p>
           <ul class="proj-list">
-            <li>A Hono REST API is the only gateway to PostgreSQL; prices and vouchers are computed server-side in one module shared by cart and checkout</li>
-            <li>iPaymu callbacks (currently in sandbox mode) are never trusted: each is re-verified, the amount must match, and processing is idempotent</li>
-            <li>Paid orders go through a transactional outbox to n8n with HMAC signing and retry, triggering email and Telegram notifications</li>
-            <li>Customer accounts with password or email code, plus an AI chat assistant</li>
+            <li data-i="52">A Hono REST API is the only gateway to PostgreSQL; prices and vouchers are computed server-side in one module shared by cart and checkout</li>
+            <li data-i="53">iPaymu callbacks (currently in sandbox mode) are never trusted: each is re-verified, the amount must match, and processing is idempotent</li>
+            <li data-i="54">Paid orders go through a transactional outbox to n8n with HMAC signing and retry, triggering email and Telegram notifications</li>
+            <li data-i="55">Customer accounts with password or email code, plus an AI chat assistant</li>
           </ul>
-          <div class="proj-stats"><span>440+ automated tests</span><span>Indonesian + English</span><span>Real PostgreSQL in tests</span></div>
+          <div class="proj-stats"><span data-i="56">440+ automated tests</span><span data-i="57">Indonesian + English</span><span data-i="58">Real PostgreSQL in tests</span></div>
           <div class="proj-foot">
             <div class="proj-tags"><span>Next.js</span><span>Hono</span><span>PostgreSQL</span><span>Docker</span><span>n8n</span></div>
-            <span class="proj-note">Source code is private</span>
+            <span class="proj-note" data-i="59">Source code is private</span>
           </div>
         </div>
       </div>
@@ -662,19 +680,19 @@
         <div class="proj-thumb"><a class="proj-img-link" href="https://dragonstorepb.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/dragon-store.webp" alt="Dragon Store homepage — Point Blank top-up and character store" loading="lazy"></a></div>
         <div class="proj-content">
           <div class="proj-role">Web Developer — E-commerce</div>
-          <h3><a class="proj-title-link" href="https://dragonstorepb.com" target="_blank" rel="noopener">Dragon Store — Game Top-Up &amp; Character Store</a></h3>
-          <p class="proj-sum">Live in production and used by 2 stores. Ported from a PHP/MySQL store to Cloudflare Workers and D1.</p>
+          <h3><a class="proj-title-link" href="https://dragonstorepb.com" target="_blank" rel="noopener" data-i="40">Dragon Store — Game Top-Up &amp; Character Store</a></h3>
+          <p class="proj-sum" data-i="60">Live in production and used by 2 stores. Ported from a PHP/MySQL store to Cloudflare Workers and D1.</p>
           <ul class="proj-list">
-            <li>QRIS and bank transfer; Duitku and iPaymu switchable from the admin panel (Tripay also supported), callbacks re-verified against the gateway</li>
-            <li>Orders fulfilled automatically through the Digiflazz API</li>
-            <li>Member wallets, VIP/reseller tiers, flash sales, vouchers, buyer reviews and Google login</li>
-            <li>Admin sees daily revenue, best sellers and a self-built source tracker that stores no IP addresses</li>
-            <li>Fixed a stock concurrency bug with atomic per-row claiming; secured with server-side sessions, rate limiting, Cloudflare Turnstile and automated tests</li>
+            <li data-i="61">QRIS and bank transfer; Duitku and iPaymu switchable from the admin panel (Tripay also supported), callbacks re-verified against the gateway</li>
+            <li data-i="62">Orders fulfilled automatically through the Digiflazz API</li>
+            <li data-i="63">Member wallets, VIP/reseller tiers, flash sales, vouchers, buyer reviews and Google login</li>
+            <li data-i="64">Admin sees daily revenue, best sellers and a self-built source tracker that stores no IP addresses</li>
+            <li data-i="65">Fixed a stock concurrency bug with atomic per-row claiming; secured with server-side sessions, rate limiting, Cloudflare Turnstile and automated tests</li>
           </ul>
-          <div class="proj-stats"><span>Live, 2 stores</span><span>191 orders in 7 days</span><span>132 paid</span><span>541 visitors (9–12 Dec 2026)</span></div>
+          <div class="proj-stats"><span data-i="66">Live, 2 stores</span><span data-i="67">191 orders in 7 days</span><span data-i="68">132 paid</span><span data-i="69">541 visitors (9–12 Dec 2026)</span></div>
           <div class="proj-foot">
             <div class="proj-tags"><span>Cloudflare Workers</span><span>D1</span><span>Payment Integration</span><span>JavaScript</span></div>
-            <a class="proj-link" href="https://dragonstorepb.com" target="_blank" rel="noopener">Live store &rarr;</a>
+            <a class="proj-link" href="https://dragonstorepb.com" target="_blank" rel="noopener" data-i="70">Live store &rarr;</a>
           </div>
         </div>
       </div>
@@ -682,18 +700,18 @@
       <div class="proj-card no-thumb">
         <div class="proj-content">
           <div class="proj-role">Web Developer — E-commerce</div>
-          <h3><a class="proj-title-link" href="https://xyzgamingstore.com" target="_blank" rel="noopener">XYZ Gaming Store — Point Blank Character &amp; GB Store</a></h3>
-          <p class="proj-sum">A running Point Blank store that is already selling: character accounts, GB services and cash top-ups, with members, wallet, automatic payments and an admin panel.</p>
+          <h3><a class="proj-title-link" href="https://xyzgamingstore.com" target="_blank" rel="noopener" data-i="41">XYZ Gaming Store — Point Blank Character &amp; GB Store</a></h3>
+          <p class="proj-sum" data-i="71">A running Point Blank store that is already selling: character accounts, GB services and cash top-ups, with members, wallet, automatic payments and an admin panel.</p>
           <ul class="proj-list">
-            <li>Runs on Cloudflare Workers and D1, so there is no server to maintain</li>
-            <li>Payment gateway selectable from the admin (WijayaPay or DOKU); callbacks re-verified with the gateway</li>
-            <li>Expired orders cleaned up automatically every 15 minutes</li>
-            <li>Accounts from the old system can still sign in; password hashes are upgraded automatically at login</li>
+            <li data-i="72">Runs on Cloudflare Workers and D1, so there is no server to maintain</li>
+            <li data-i="73">Payment gateway selectable from the admin (WijayaPay or DOKU); callbacks re-verified with the gateway</li>
+            <li data-i="74">Expired orders cleaned up automatically every 15 minutes</li>
+            <li data-i="75">Accounts from the old system can still sign in; password hashes are upgraded automatically at login</li>
           </ul>
-          <div class="proj-stats"><span>Live and selling</span><span>Cloudflare Workers + D1</span><span>New cyber-HUD look in progress</span></div>
+          <div class="proj-stats"><span data-i="76">Live and selling</span><span>Cloudflare Workers + D1</span><span data-i="77">New cyber-HUD look in progress</span></div>
           <div class="proj-foot">
             <div class="proj-tags"><span>Cloudflare Workers</span><span>D1</span><span>R2</span><span>Payment Integration</span></div>
-            <a class="proj-link" href="https://xyzgamingstore.com" target="_blank" rel="noopener">Live store &rarr;</a>
+            <a class="proj-link" href="https://xyzgamingstore.com" target="_blank" rel="noopener" data-i="70">Live store &rarr;</a>
           </div>
         </div>
       </div>
@@ -701,18 +719,18 @@
       <div class="proj-card">
         <div class="proj-thumb"><a class="proj-img-link" href="https://github.com/ansrazm/stockflow" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/stockflow.webp" alt="StockFlow products screen" loading="lazy"></a></div>
         <div class="proj-content">
-          <div class="proj-role">Full-Stack Developer — Personal Project</div>
-          <h3><a class="proj-title-link" href="https://github.com/ansrazm/stockflow" target="_blank" rel="noopener">StockFlow — Inventory &amp; Sales Module</a></h3>
-          <p class="proj-sum">Inventory and sales module with a Go REST API on PostgreSQL and a React + TypeScript frontend, run with Docker Compose.</p>
+          <div class="proj-role" data-i="46">Full-Stack Developer — Personal Project</div>
+          <h3><a class="proj-title-link" href="https://github.com/ansrazm/stockflow" target="_blank" rel="noopener" data-i="42">StockFlow — Inventory &amp; Sales Module</a></h3>
+          <p class="proj-sum" data-i="78">Inventory and sales module with a Go REST API on PostgreSQL and a React + TypeScript frontend, run with Docker Compose.</p>
           <ul class="proj-list">
-            <li>Go (chi, pgx) API; orders are created atomically</li>
-            <li>The stock guard lives inside a single UPDATE, so concurrent orders cannot oversell and a failed order changes nothing</li>
-            <li>Covered by backend race tests and Vitest frontend tests</li>
+            <li data-i="79">Go (chi, pgx) API; orders are created atomically</li>
+            <li data-i="80">The stock guard lives inside a single UPDATE, so concurrent orders cannot oversell and a failed order changes nothing</li>
+            <li data-i="81">Covered by backend race tests and Vitest frontend tests</li>
           </ul>
-          <div class="proj-stats"><span>Race-tested</span><span>Docker Compose</span></div>
+          <div class="proj-stats"><span data-i="82">Race-tested</span><span>Docker Compose</span></div>
           <div class="proj-foot">
             <div class="proj-tags"><span>Go</span><span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>Docker</span></div>
-            <a class="proj-link" href="https://github.com/ansrazm/stockflow" target="_blank" rel="noopener">View source &rarr;</a>
+            <a class="proj-link" href="https://github.com/ansrazm/stockflow" target="_blank" rel="noopener" data-i="83">View source &rarr;</a>
           </div>
         </div>
       </div>
@@ -720,18 +738,18 @@
       <div class="proj-card">
         <div class="proj-thumb"><a class="proj-img-link" href="https://journal.lenterailmu.com/index.php/josapen/article/view/131" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/paper.webp" alt="Journal paper title page — Explainable Machine Learning for DDoS Attack Detection with Physical Network Validation" loading="lazy"></a></div>
         <div class="proj-content">
-          <div class="proj-role">Machine Learning Researcher — First Author</div>
+          <div class="proj-role" data-i="47">Machine Learning Researcher — First Author</div>
           <h3><a class="proj-title-link" href="https://journal.lenterailmu.com/index.php/josapen/article/view/131" target="_blank" rel="noopener">Explainable Machine Learning for DDoS Attack Detection with Physical Network Validation</a></h3>
-          <p class="proj-sum">First-author research paper, published in JOSAPEN 2026.</p>
+          <p class="proj-sum" data-i="84">First-author research paper, published in JOSAPEN 2026.</p>
           <ul class="proj-list">
-            <li>XGBoost vs Random Forest benchmarked on CIC-DDoS2019</li>
-            <li>Validated with a real-time IDS prototype on a physical network</li>
-            <li>SHAP explains the predictions; physical testing exposed a measurable false-positive gap that offline accuracy hid</li>
+            <li data-i="85">XGBoost vs Random Forest benchmarked on CIC-DDoS2019</li>
+            <li data-i="86">Validated with a real-time IDS prototype on a physical network</li>
+            <li data-i="87">SHAP explains the predictions; physical testing exposed a measurable false-positive gap that offline accuracy hid</li>
           </ul>
-          <div class="proj-stats"><span>99.99% accuracy (XGBoost)</span><span>~1.8M flows/second inference</span></div>
+          <div class="proj-stats"><span data-i="88">99.99% accuracy (XGBoost)</span><span data-i="89">~1.8M flows/second inference</span></div>
           <div class="proj-foot">
             <div class="proj-tags"><span>Machine Learning</span><span>Explainable AI</span><span>XGBoost</span><span>Python</span></div>
-            <a class="proj-link" href="https://journal.lenterailmu.com/index.php/josapen/article/view/131" target="_blank" rel="noopener">Read the paper &rarr;</a>
+            <a class="proj-link" href="https://journal.lenterailmu.com/index.php/josapen/article/view/131" target="_blank" rel="noopener" data-i="90">Read the paper &rarr;</a>
           </div>
         </div>
       </div>
@@ -739,19 +757,19 @@
       <div class="proj-card">
         <div class="proj-thumb"><img src="assets/trackpus.webp" alt="TRACK-PUS staff dashboard" loading="lazy"></div>
         <div class="proj-content">
-          <div class="proj-role">Full-Stack Developer — Freelance, Public Health Services</div>
-          <h3>TRACK-PUS — Service Request Tracking for a Community Health Center</h3>
-          <p class="proj-sum">Request tracking for UPT Puskesmas Sungai Pakning, built on Google Sheets and Apps Script so the client pays for no separate hosting or database.</p>
+          <div class="proj-role" data-i="48">Full-Stack Developer — Freelance, Public Health Services</div>
+          <h3 data-i="43">TRACK-PUS — Service Request Tracking for a Community Health Center</h3>
+          <p class="proj-sum" data-i="91">Request tracking for UPT Puskesmas Sungai Pakning, built on Google Sheets and Apps Script so the client pays for no separate hosting or database.</p>
           <ul class="proj-list">
-            <li>Citizens file a request and follow it by tracking number through a five-step timeline, no sign-in needed</li>
-            <li>Service-time standard per request type, with overdue detection</li>
-            <li>Staff sign in with a PIN per role (admin, sub-division head, center head, agency head); the disposition sheet is generated digitally instead of on paper</li>
-            <li>Document upload to Google Drive, input sanitising against spreadsheet formula injection, and script locking so concurrent submissions get unique numbers</li>
+            <li data-i="92">Citizens file a request and follow it by tracking number through a five-step timeline, no sign-in needed</li>
+            <li data-i="93">Service-time standard per request type, with overdue detection</li>
+            <li data-i="94">Staff sign in with a PIN per role (admin, sub-division head, center head, agency head); the disposition sheet is generated digitally instead of on paper</li>
+            <li data-i="95">Document upload to Google Drive, input sanitising against spreadsheet formula injection, and script locking so concurrent submissions get unique numbers</li>
           </ul>
-          <div class="proj-stats"><span>Client project</span><span>No hosting bill</span></div>
+          <div class="proj-stats"><span data-i="96">Client project</span><span data-i="97">No hosting bill</span></div>
           <div class="proj-foot">
             <div class="proj-tags"><span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span><span>Web App</span></div>
-            <span class="proj-note">Private deployment for the client</span>
+            <span class="proj-note" data-i="98">Private deployment for the client</span>
           </div>
         </div>
       </div>
@@ -759,16 +777,16 @@
       <div class="proj-card">
         <div class="proj-thumb"><a class="proj-img-link" href="https://taqiyuddinamri.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/taqiyuddin.webp" alt="Taqiyuddin Amri profile website" loading="lazy"></a></div>
         <div class="proj-content">
-          <div class="proj-role">Web Developer — Freelance, Profile Websites</div>
-          <h3><a class="proj-title-link" href="https://taqiyuddinamri.vercel.app" target="_blank" rel="noopener">Profile Websites — Accountant &amp; Accounting Lecturer</a></h3>
-          <p class="proj-sum">Two profile and services sites for a chartered accountant and a public-sector accounting lecturer, ordered by 2 clients.</p>
+          <div class="proj-role" data-i="49">Web Developer — Freelance, Profile Websites</div>
+          <h3><a class="proj-title-link" href="https://taqiyuddinamri.vercel.app" target="_blank" rel="noopener" data-i="44">Profile Websites — Accountant &amp; Accounting Lecturer</a></h3>
+          <p class="proj-sum" data-i="99">Two profile and services sites for a chartered accountant and a public-sector accounting lecturer, ordered by 2 clients.</p>
           <ul class="proj-list">
-            <li>Taqiyuddin Amri: four pages with team profiles, and a contact form that opens WhatsApp with the message pre-filled</li>
-            <li>Nur Azlina, PhD: Home, Profile and News pages, with an admin page to publish news and gallery photos without touching code</li>
-            <li>Shared news links show up as picture cards on WhatsApp</li>
-            <li>Static on Vercel: fast, tidy on phone and desktop, and no server to maintain</li>
+            <li data-i="100">Taqiyuddin Amri: four pages with team profiles, and a contact form that opens WhatsApp with the message pre-filled</li>
+            <li data-i="101">Nur Azlina, PhD: Home, Profile and News pages, with an admin page to publish news and gallery photos without touching code</li>
+            <li data-i="102">Shared news links show up as picture cards on WhatsApp</li>
+            <li data-i="103">Static on Vercel: fast, tidy on phone and desktop, and no server to maintain</li>
           </ul>
-          <div class="proj-stats"><span>Ordered by 2 clients</span><span>News admin page</span><span>WhatsApp contact</span></div>
+          <div class="proj-stats"><span data-i="104">Ordered by 2 clients</span><span data-i="105">News admin page</span><span data-i="106">WhatsApp contact</span></div>
           <div class="proj-foot">
             <div class="proj-tags"><span>HTML / CSS / JS</span><span>Vercel</span><span>WhatsApp</span></div>
             <span><a class="proj-link" href="https://taqiyuddinamri.vercel.app" target="_blank" rel="noopener">Taqiyuddin Amri &rarr;</a> &nbsp; <a class="proj-link" href="https://nurazlina.vercel.app" target="_blank" rel="noopener">Nur Azlina, PhD &rarr;</a></span>
@@ -779,134 +797,134 @@
       <div class="proj-card">
         <div class="proj-thumb"><img src="assets/dbchar.webp" alt="DB Char desktop app — character data table" loading="lazy"></div>
         <div class="proj-content">
-          <div class="proj-role">Desktop App Developer — Freelance</div>
-          <h3>DB Char — Inventory &amp; Sales Desktop App for a Game Store</h3>
-          <p class="proj-sum">Offline desktop app (Electron and SQLite) for tracking character accounts for sale, with buy and sell prices and a monthly recap of stock value and revenue.</p>
+          <div class="proj-role" data-i="50">Desktop App Developer — Freelance</div>
+          <h3 data-i="45">DB Char — Inventory &amp; Sales Desktop App for a Game Store</h3>
+          <p class="proj-sum" data-i="107">Offline desktop app (Electron and SQLite) for tracking character accounts for sale, with buy and sell prices and a monthly recap of stock value and revenue.</p>
           <ul class="proj-list">
-            <li>Two roles, admin and staff, enforced in the main process rather than only hidden in the UI</li>
-            <li>Staff entries stay pending until an admin verifies them; only verified items can be marked sold</li>
-            <li>User passwords hashed with scrypt; stored account credentials encrypted with the operating system keystore</li>
-            <li>GitHub Actions builds the Windows and Mac installers</li>
+            <li data-i="108">Two roles, admin and staff, enforced in the main process rather than only hidden in the UI</li>
+            <li data-i="109">Staff entries stay pending until an admin verifies them; only verified items can be marked sold</li>
+            <li data-i="110">User passwords hashed with scrypt; stored account credentials encrypted with the operating system keystore</li>
+            <li data-i="111">GitHub Actions builds the Windows and Mac installers</li>
           </ul>
-          <div class="proj-stats"><span>Windows + Mac</span><span>Client project</span></div>
+          <div class="proj-stats"><span>Windows + Mac</span><span data-i="96">Client project</span></div>
           <div class="proj-foot">
-            <div class="proj-tags"><span>Electron</span><span>SQLite</span><span>Role-based access</span><span>GitHub Actions</span></div>
-            <span class="proj-note">Desktop app delivered to the client</span>
+            <div class="proj-tags"><span>Electron</span><span>SQLite</span><span data-i="112">Role-based access</span><span>GitHub Actions</span></div>
+            <span class="proj-note" data-i="113">Desktop app delivered to the client</span>
           </div>
         </div>
       </div>
 
     </div>
 
-    <h3 class="more-head">More projects</h3>
-    <p class="more-sub">Smaller builds, client sites and experiments.</p>
+    <h3 class="more-head" data-i="114">More projects</h3>
+    <p class="more-sub" data-i="115">Smaller builds, client sites and experiments.</p>
     <div class="more-list">
       <div class="mrow">
         <div>
-          <h4>Online Exam Platform</h4>
-          <p>Exams stay in Google Forms while the exam page logs tab-leaving; the second violation locks the exam. Used in 10+ exams.</p>
+          <h4 data-i="116">Online Exam Platform</h4>
+          <p data-i="117">Exams stay in Google Forms while the exam page logs tab-leaving; the second violation locks the exam. Used in 10+ exams.</p>
           <div class="proj-tags"><span>JavaScript</span><span>Apps Script</span><span>Google Forms</span><span>Vercel</span></div>
         </div>
-        <div class="mrow-links"><a class="proj-link" href="https://ujian-unri.vercel.app" target="_blank" rel="noopener">Live demo &rarr;</a></div>
+        <div class="mrow-links"><a class="proj-link" href="https://ujian-unri.vercel.app" target="_blank" rel="noopener" data-i="118">Live demo &rarr;</a></div>
       </div>
       <div class="mrow">
         <div>
           <h4>BUMDes Langgam Sako</h4>
-          <p>Batik and tenun online store for a village-owned enterprise, with WhatsApp ordering. Live for 3 years; registered copyright No. 001598305 (one of six co-creators).</p>
+          <p data-i="119">Batik and tenun online store for a village-owned enterprise, with WhatsApp ordering. Live for 3 years; registered copyright No. 001598305 (one of six co-creators).</p>
           <div class="proj-tags"><span>WordPress</span><span>WooCommerce</span></div>
         </div>
-        <div class="mrow-links"><span class="proj-note">Hosting and domain have since expired</span></div>
+        <div class="mrow-links"><span class="proj-note" data-i="120">Hosting and domain have since expired</span></div>
       </div>
       <div class="mrow">
         <div>
           <h4>KasKantor</h4>
-          <p>Office cash in and out tracking with admin, cashier and viewer roles, monthly reports, an audit trail, login rate limiting and a JSON REST API.</p>
+          <p data-i="121">Office cash in and out tracking with admin, cashier and viewer roles, monthly reports, an audit trail, login rate limiting and a JSON REST API.</p>
           <div class="proj-tags"><span>CodeIgniter 4</span><span>PHP</span><span>MySQL</span><span>REST API</span></div>
         </div>
-        <div class="mrow-links"><a class="proj-link" href="https://azmcode.vercel.app/en/#lain" target="_blank" rel="noopener">Screens &rarr;</a></div>
+        <div class="mrow-links"><a class="proj-link" href="https://azmcode.vercel.app/en/#lain" target="_blank" rel="noopener" data-i="122">Screens &rarr;</a></div>
       </div>
       <div class="mrow">
         <div>
           <h4>logwatch</h4>
-          <p>Rust CLI that reads nginx or SSH logs and flags IPs sending bursts of requests or failed logins, using a per-IP sliding window. Zero dependencies.</p>
-          <div class="proj-tags"><span>Rust</span><span>CLI</span><span>Security</span></div>
+          <p data-i="123">Rust CLI that reads nginx or SSH logs and flags IPs sending bursts of requests or failed logins, using a per-IP sliding window. Zero dependencies.</p>
+          <div class="proj-tags"><span>Rust</span><span>CLI</span><span data-i="124">Security</span></div>
         </div>
         <div class="mrow-links"><a class="proj-link" href="https://azmcode.vercel.app/en/#lain" target="_blank" rel="noopener">Demo &rarr;</a></div>
       </div>
       <div class="mrow">
         <div>
           <h4>dropgate</h4>
-          <p>Flash-sale claim API in Go: PostgreSQL for atomic claims, MongoDB for the event log. Race-tested.</p>
+          <p data-i="125">Flash-sale claim API in Go: PostgreSQL for atomic claims, MongoDB for the event log. Race-tested.</p>
           <div class="proj-tags"><span>Go</span><span>PostgreSQL</span><span>MongoDB</span></div>
         </div>
-        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/dropgate" target="_blank" rel="noopener">View source &rarr;</a></div>
+        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/dropgate" target="_blank" rel="noopener" data-i="83">View source &rarr;</a></div>
       </div>
       <div class="mrow">
         <div>
           <h4>OWASP RAG Assistant</h4>
-          <p>OWASP Q&amp;A with retrieval-augmented generation, using FastAPI, ChromaDB and MLflow tracking.</p>
+          <p data-i="126">OWASP Q&amp;A with retrieval-augmented generation, using FastAPI, ChromaDB and MLflow tracking.</p>
           <div class="proj-tags"><span>Python</span><span>FastAPI</span><span>ChromaDB</span><span>MLflow</span></div>
         </div>
-        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/owasp-rag-assistant" target="_blank" rel="noopener">View source &rarr;</a></div>
+        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/owasp-rag-assistant" target="_blank" rel="noopener" data-i="83">View source &rarr;</a></div>
       </div>
       <div class="mrow">
         <div>
           <h4>n8n Order Alert Webhook</h4>
-          <p>Self-hosted n8n workflow that verifies HMAC-SHA256 order webhooks, summarizes valid orders with an LLM (Claude API) and alerts via Telegram. A bad signature gets a 401.</p>
+          <p data-i="127">Self-hosted n8n workflow that verifies HMAC-SHA256 order webhooks, summarizes valid orders with an LLM (Claude API) and alerts via Telegram. A bad signature gets a 401.</p>
           <div class="proj-tags"><span>n8n</span><span>Webhooks</span><span>Claude API</span><span>Docker</span></div>
         </div>
-        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/n8n-order-alert" target="_blank" rel="noopener">View source &rarr;</a></div>
+        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/n8n-order-alert" target="_blank" rel="noopener" data-i="83">View source &rarr;</a></div>
       </div>
       <div class="mrow">
         <div>
           <h4>OpenClaw Telegram Assistant</h4>
-          <p>Self-hosted AI agent on Telegram with pairing-only access, so only approved accounts can talk to it.</p>
+          <p data-i="128">Self-hosted AI agent on Telegram with pairing-only access, so only approved accounts can talk to it.</p>
           <div class="proj-tags"><span>OpenClaw</span><span>Telegram</span><span>OpenRouter</span></div>
         </div>
-        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/openclaw-telegram-assistant" target="_blank" rel="noopener">View source &rarr;</a></div>
+        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/openclaw-telegram-assistant" target="_blank" rel="noopener" data-i="83">View source &rarr;</a></div>
       </div>
       <div class="mrow">
         <div>
-          <h4>Inventory Dashboard</h4>
-          <p>Node.js/Express REST API with a React frontend: product CRUD, stock adjustments, transactions and live statistics.</p>
+          <h4 data-i="129">Inventory Dashboard</h4>
+          <p data-i="130">Node.js/Express REST API with a React frontend: product CRUD, stock adjustments, transactions and live statistics.</p>
           <div class="proj-tags"><span>React</span><span>Node.js</span><span>Express</span></div>
         </div>
-        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/node-react-dashboard" target="_blank" rel="noopener">View source &rarr;</a></div>
+        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/node-react-dashboard" target="_blank" rel="noopener" data-i="83">View source &rarr;</a></div>
       </div>
       <div class="mrow">
         <div>
-          <h4>Billiard CCTV QR Access</h4>
-          <p>Proof of concept: QR-code access with time-limited tokens and auto cut-off for live CCTV streams on billiard tables.</p>
+          <h4 data-i="131">Billiard CCTV QR Access</h4>
+          <p data-i="132">Proof of concept: QR-code access with time-limited tokens and auto cut-off for live CCTV streams on billiard tables.</p>
           <div class="proj-tags"><span>HTML</span><span>QR</span><span>Proof of concept</span></div>
         </div>
-        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/billiard-cctv-qr-poc" target="_blank" rel="noopener">View source &rarr;</a></div>
+        <div class="mrow-links"><a class="proj-link" href="https://github.com/ansrazm/billiard-cctv-qr-poc" target="_blank" rel="noopener" data-i="83">View source &rarr;</a></div>
       </div>
     </div>
 
-    <p class="more-gh">Want to see more code? Browse all repositories on <a class="proj-link" href="https://github.com/ansrazm" target="_blank" rel="noopener">github.com/ansrazm &rarr;</a></p>
+    <p class="more-gh" data-i="133">Want to see more code? Browse all repositories on <a class="proj-link" href="https://github.com/ansrazm" target="_blank" rel="noopener">github.com/ansrazm &rarr;</a></p>
 
   </section>
 
   <!-- CERTIFICATIONS -->
   <section id="certifications">
     <div class="section-head">
-      <h2>Certifications</h2>
+      <h2 data-i="4">Certifications</h2>
     </div>
     <div class="cert-list">
-      <div class="cert-row"><span class="cert-name">Copyright Registration (Surat Pencatatan Ciptaan), Website BUMDesa Langgam Sako, No. 001598305 <span class="cert-issuer">Kementerian Hukum RI</span></span><span></span><span class="cert-date">Nov 2026</span></div>
-      <div class="cert-row"><span class="cert-name">Junior Network Administrator <span class="cert-issuer">BNSP</span></span><span></span><span class="cert-date">May 2026</span></div>
-      <div class="cert-row"><span class="cert-name">Junior Web Developer <span class="cert-issuer">BNSP</span></span><span></span><span class="cert-date">Dec 2025</span></div>
+      <div class="cert-row"><span class="cert-name" data-i="134">Copyright Registration (Surat Pencatatan Ciptaan), Website BUMDesa Langgam Sako, No. 001598305 <span class="cert-issuer">Kementerian Hukum RI</span></span><span></span><span class="cert-date">Nov 2026</span></div>
+      <div class="cert-row"><span class="cert-name">Junior Network Administrator <span class="cert-issuer">BNSP</span></span><span></span><span class="cert-date" data-i="146">May 2026</span></div>
+      <div class="cert-row"><span class="cert-name">Junior Web Developer <span class="cert-issuer">BNSP</span></span><span></span><span class="cert-date" data-i="147">Dec 2025</span></div>
       <div class="cert-row"><span class="cert-name">Building Trustworthy AI Enterprise Solution <span class="cert-issuer">IBM</span></span><span></span><span class="cert-date">Jan 2024</span></div>
-      <div class="cert-row"><span class="cert-name">Red Hat Certified System Administrator <span class="cert-issuer">Red Hat</span></span><span></span><span class="cert-date">Dec 2023</span></div>
+      <div class="cert-row"><span class="cert-name">Red Hat Certified System Administrator <span class="cert-issuer">Red Hat</span></span><span></span><span class="cert-date" data-i="148">Dec 2023</span></div>
       <details class="cert-more">
-        <summary>Show 7 more</summary>
-      <div class="cert-row"><span class="cert-name">TOEFL Prediction, score 563</span><span></span><span class="cert-date">2026</span></div>
-      <div class="cert-row"><span class="cert-name">Peserta Webinar Cyber Security <span class="cert-issuer">Universitas Jember</span></span><span></span><span class="cert-date">Oct 2024</span></div>
+        <summary data-i="137">Show 7 more</summary>
+      <div class="cert-row"><span class="cert-name" data-i="135">TOEFL Prediction, score 563</span><span></span><span class="cert-date">2026</span></div>
+      <div class="cert-row"><span class="cert-name">Peserta Webinar Cyber Security <span class="cert-issuer">Universitas Jember</span></span><span></span><span class="cert-date" data-i="149">Oct 2024</span></div>
       <div class="cert-row"><span class="cert-name">Enterprise Security in Practice <span class="cert-issuer">IBM</span></span><span></span><span class="cert-date">Jan 2024</span></div>
       <div class="cert-row"><span class="cert-name">Getting Started with Enterprise‑grade AI <span class="cert-issuer">IBM</span></span><span></span><span class="cert-date">Jan 2024</span></div>
-      <div class="cert-row"><span class="cert-name">Independent Study — RHCSA / IBM AI &amp; Cybersecurity <span class="cert-issuer">MSIB Kampus Merdeka</span></span><span></span><span class="cert-date">Jan 2024</span></div>
+      <div class="cert-row"><span class="cert-name" data-i="136">Independent Study — RHCSA / IBM AI &amp; Cybersecurity <span class="cert-issuer">MSIB Kampus Merdeka</span></span><span></span><span class="cert-date">Jan 2024</span></div>
       <div class="cert-row"><span class="cert-name">Introduction to Cybersecurity <span class="cert-issuer">Cisco Networking Academy</span></span><span></span><span class="cert-date">Jan 2024</span></div>
-      <div class="cert-row"><span class="cert-name">Python for Data Science <span class="cert-issuer">IBM</span></span><span></span><span class="cert-date">Oct 2023</span></div>
+      <div class="cert-row"><span class="cert-name">Python for Data Science <span class="cert-issuer">IBM</span></span><span></span><span class="cert-date" data-i="150">Oct 2023</span></div>
       </details>
     </div>
   </section>
@@ -914,17 +932,17 @@
   <!-- EDUCATION -->
   <section id="education">
     <div class="section-head">
-      <h2>Education</h2>
+      <h2 data-i="5">Education</h2>
     </div>
     <div class="edu-grid">
       <div class="edu-card">
         <h3>Universitas Riau</h3>
-        <div class="edu-meta">Bachelor of Engineering — Informatics Engineering · GPA 3.52/4.00</div>
+        <div class="edu-meta" data-i="138">Bachelor of Engineering — Informatics Engineering · GPA 3.52/4.00</div>
         <div class="edu-dates">2021 — 2026</div>
       </div>
       <div class="edu-card">
         <h3>SMA Negeri 1 Pekanbaru</h3>
-        <div class="edu-meta">High School Diploma — General Science</div>
+        <div class="edu-meta" data-i="139">High School Diploma — General Science</div>
         <div class="edu-dates">2018 — 2021</div>
       </div>
     </div>
@@ -932,8 +950,8 @@
 
   <!-- CONTACT -->
   <section id="contact">
-    <h2>Let's work together</h2>
-    <p>Available for freelance work in web development, cybersecurity assessments, and machine learning projects.</p>
+    <h2 data-i="140">Let's work together</h2>
+    <p data-i="141">Available for freelance work in web development, cybersecurity assessments, and machine learning projects.</p>
     <div class="contact-row">
       <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~01ac1f73414b5d58a9" target="_blank" rel="noopener">Upwork</a>
       <a class="btn btn-ghost" href="https://github.com/ansrazm" target="_blank" rel="noopener">GitHub</a>
@@ -941,7 +959,7 @@
       <a class="btn btn-ghost" href="mailto:ansrazm7@gmail.com?subject=Hello%20Azzam">Email</a>
       <a class="btn btn-ghost" href="https://id.linkedin.com/in/muhammad-azzam-anshori" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <p class="contact-alt">Or email <a href="mailto:ansrazm7@gmail.com">ansrazm7@gmail.com</a>.</p>
+    <p class="contact-alt" data-i="142">Or email <a href="mailto:ansrazm7@gmail.com">ansrazm7@gmail.com</a>.</p>
   </section>
 
 </main>
@@ -952,30 +970,98 @@
 </footer>
 
 <script>
-  const lines = [
-    {p:'whoami', o:'azzam_anshori'},
-    {p:'cat role.txt', o:'Full-Stack Dev — APIs, Automation, ML, Security'},
-    {p:'cat location.txt', o:'Pekanbaru, Riau, Indonesia'},
-    {p:'status --check', o:'open_to_work: true'}
-  ];
+/* ---------- language: EN (default) / ID ---------- */
+(()=>{
+  const KEY='azm-lang';
+  const ID={"0":"Tentang","1":"Pengalaman","2":"Skill","3":"Proyek","4":"Sertifikasi","5":"Pendidikan","6":"Kontak","7":"Karya Pilihan","8":"<span class=\"dot\"></span>Terbuka untuk kerja — full‑time atau freelance","9":"Sedang mengerjakan <a href=\"https://xyzgamingstore.com\" target=\"_blank\" rel=\"noopener\" aria-label=\"XYZ Gaming Store, buka di tab baru\">XYZ Gaming Store &rarr;</a>","10":"Full‑stack development, API dan otomasi, machine learning terapan, dan keamanan siber — berbasis di Pekanbaru, Indonesia, terbuka untuk pindah ke Jakarta. Proyek web klien dikerjakan lewat studio saya, <a href=\"https://azmcode.vercel.app/\" target=\"_blank\" rel=\"noopener\">azmcode</a>.","11":"Lihat proyek","12":"Rekrut saya","13":"Semua skill &darr;","14":"Saya lulusan Teknik Informatika (Universitas Riau, 2026) dengan sekitar tiga tahun pengalaman freelance <strong>full‑stack development</strong>: Node.js, React, Go, REST API, dan SQL. Saya membangun dan menjalankan sistem web klien dari awal sampai akhir, termasuk toko online yang sudah live di produksi dengan transaksi nyata, webhook pembayaran, scheduled job, dan automated test. Saya juga membuat <strong>tooling otomasi dan AI</strong> — workflow n8n dengan LLM API dan agen OpenClaw self‑hosted di Telegram — serta memakai Python, Scikit‑Learn, dan XGBoost untuk machine learning terapan.","15":"Riset saya yang sudah terbit tentang explainable AI untuk deteksi DDoS menggabungkan machine learning dengan interpretabilitas SHAP dan validasi jaringan di dunia nyata, mencerminkan pola pikir yang mengutamakan keamanan dan berbasis data yang saya bawa ke setiap proyek. Saya juga <strong>Junior Network Administrator bersertifikat BNSP</strong>, dengan dasar infrastruktur jaringan yang kuat di samping pekerjaan pengembangan, dan saya menerapkan NIST Cybersecurity Framework untuk penilaian risiko dan pemantauan.","16":"Kalau Anda butuh sistem web, API atau workflow otomasi, asesmen keamanan, atau solusi berbasis ML yang didukung riset yang ketat — mari kita bicarakan bagaimana saya bisa membantu.","17":"Full‑Stack Developer Freelance","18":"Mandiri · Pekanbaru, Riau","19":"Membangun, men-deploy, dan merawat sistem web klien dari awal sampai akhir, termasuk setup hosting dan domain kustom, toko online produksi (Dragon Store), website profil untuk akuntan bersertifikat (Taqiyuddin Amri), dan toko online untuk badan usaha milik desa (BUMDes Langgam Sako)","20":"Merancang REST API dan mengintegrasikannya dengan layanan frontend; men-debug dan memperbaiki masalah di produksi","21":"Menerapkan rate limiting, verifikasi tanda tangan webhook, validasi unggahan, session sisi server, dan automated test","22":"IT Support / Asisten Akuntan","23":"PT. Eriadi Fatkhur Rokhman · Pekanbaru, Riau · Magang, lalu berbasis proyek / on call","24":"Mendukung alur kerja akuntansi, termasuk menyusun SOP dan SP untuk proyek pemerintah tingkat kota","25":"Membuat draf website perusahaan (belum di-deploy)","26":"Melakukan asesmen keamanan pada aplikasi web internal, mengidentifikasi dan mendokumentasikan 10+ kerentanan yang selaras dengan standar OWASP Top 10","27":"Menjalankan peran sekretaris perusahaan","28":"Magang Teknisi","29":"Bekerja di layanan radio access dan infrastruktur telekomunikasi, termasuk instalasi perangkat IT dan perbaikan jaringan","30":"Studi Mandiri — RHCSA / IBM AI &amp; Cybersecurity","31":"Program studi mandiri bersertifikat Red Hat Certified System Administrator, IBM AI &amp; Cybersecurity","32":"Keamanan &amp; Jaringan","33":"AI &amp; Otomasi","34":"Administrasi Jaringan","35":"Pemantauan Keamanan Siber","36":"Penilaian Kerentanan","37":"Desain REST API","38":"Pengujian Otomatis","39":"Nomadia — Toko eSIM, SIM &amp; Portable WiFi","40":"Dragon Store — Top-Up Game &amp; Toko Karakter","41":"XYZ Gaming Store — Toko Karakter &amp; GB Point Blank","42":"StockFlow — Modul Inventaris &amp; Penjualan","43":"TRACK-PUS — Pelacakan Permohonan Layanan untuk Puskesmas","44":"Website Profil — Akuntan &amp; Dosen Akuntansi","45":"DB Char — Aplikasi Desktop Inventaris &amp; Penjualan untuk Toko Game","46":"Full‑Stack Developer — Proyek Pribadi","47":"Peneliti Machine Learning — Penulis Pertama","48":"Full‑Stack Developer — Freelance, Layanan Kesehatan Masyarakat","49":"Web Developer — Freelance, Website Profil","50":"Developer Aplikasi Desktop — Freelance","51":"Toko konektivitas perjalanan dwibahasa dengan CMS admin lengkap, di mana satu pesanan bisa mencakup beberapa negara, satu paket per tujuan.","52":"REST API Hono menjadi satu-satunya gerbang ke PostgreSQL; harga dan voucher dihitung di sisi server dalam satu modul yang dipakai bersama oleh keranjang dan checkout","53":"Callback iPaymu (saat ini mode sandbox) tidak pernah langsung dipercaya: tiap callback diverifikasi ulang, nominal harus cocok, dan pemrosesannya idempotent","54":"Pesanan yang sudah dibayar dikirim lewat transactional outbox ke n8n dengan tanda tangan HMAC dan retry, lalu memicu notifikasi email dan Telegram","55":"Akun pelanggan dengan password atau kode email, plus asisten chat AI","56":"440+ automated test","57":"Indonesia + Inggris","58":"PostgreSQL asli di pengujian","59":"Source code bersifat privat","60":"Sudah live di produksi dan dipakai 2 toko. Dimigrasikan dari toko PHP/MySQL ke Cloudflare Workers dan D1.","61":"QRIS dan transfer bank; Duitku dan iPaymu bisa diganti dari panel admin (Tripay juga didukung), callback diverifikasi ulang ke gateway","62":"Pesanan dipenuhi otomatis lewat API Digiflazz","63":"Dompet member, tier VIP/reseller, flash sale, voucher, ulasan pembeli, dan login Google","64":"Admin melihat pendapatan harian, produk terlaris, dan pelacak sumber trafik buatan sendiri yang tidak menyimpan alamat IP","65":"Memperbaiki bug konkurensi stok dengan atomic claiming per baris; diamankan dengan session sisi server, rate limiting, Cloudflare Turnstile, dan automated test","66":"Live, 2 toko","67":"191 pesanan dalam 7 hari","68":"132 dibayar","69":"541 pengunjung (9–12 Des 2026)","70":"Toko live &rarr;","71":"Toko Point Blank yang sudah berjalan dan berjualan: akun karakter, layanan GB, dan top-up cash, lengkap dengan member, dompet, pembayaran otomatis, dan panel admin.","72":"Berjalan di Cloudflare Workers dan D1, jadi tidak ada server yang harus dirawat","73":"Payment gateway bisa dipilih dari admin (WijayaPay atau DOKU); callback diverifikasi ulang ke gateway","74":"Pesanan kedaluwarsa dibersihkan otomatis setiap 15 menit","75":"Akun dari sistem lama masih bisa login; hash password di-upgrade otomatis saat login","76":"Live dan sudah berjualan","77":"Tampilan cyber-HUD baru sedang dikerjakan","78":"Modul inventaris dan penjualan dengan REST API Go di atas PostgreSQL dan frontend React + TypeScript, dijalankan dengan Docker Compose.","79":"API Go (chi, pgx); pesanan dibuat secara atomik","80":"Penjaga stok ada di dalam satu UPDATE, sehingga pesanan bersamaan tidak bisa oversell dan pesanan yang gagal tidak mengubah apa pun","81":"Dicakup race test di backend dan test frontend Vitest","82":"Diuji race condition","83":"Lihat source &rarr;","84":"Paper riset sebagai penulis pertama, terbit di JOSAPEN 2026.","85":"XGBoost vs Random Forest di-benchmark pada CIC-DDoS2019","86":"Divalidasi dengan prototipe IDS real-time pada jaringan fisik","87":"SHAP menjelaskan prediksi; pengujian fisik memperlihatkan selisih false positive yang terukur dan tidak terlihat dari akurasi offline","88":"Akurasi 99,99% (XGBoost)","89":"Inferensi ~1,8 juta flow/detik","90":"Baca paper &rarr;","91":"Pelacakan permohonan untuk UPT Puskesmas Sungai Pakning, dibangun di atas Google Sheets dan Apps Script sehingga klien tidak perlu membayar hosting atau database terpisah.","92":"Warga mengajukan permohonan dan memantaunya lewat nomor pelacakan melalui timeline lima tahap, tanpa perlu login","93":"Standar waktu layanan per jenis permohonan, dengan deteksi keterlambatan","94":"Staf login dengan PIN per peran (admin, kepala subbagian, kepala puskesmas, kepala dinas); lembar disposisi dibuat secara digital, bukan di atas kertas","95":"Unggah dokumen ke Google Drive, sanitasi input terhadap formula injection di spreadsheet, dan script locking agar pengajuan bersamaan mendapat nomor unik","96":"Proyek klien","97":"Tanpa biaya hosting","98":"Deployment privat untuk klien","99":"Dua website profil dan layanan untuk seorang akuntan bersertifikat dan dosen akuntansi sektor publik, dipesan oleh 2 klien.","100":"Taqiyuddin Amri: empat halaman dengan profil tim, dan formulir kontak yang membuka WhatsApp dengan pesan yang sudah terisi","101":"Nur Azlina, PhD: halaman Beranda, Profil, dan Berita, dengan halaman admin untuk menerbitkan berita dan foto galeri tanpa menyentuh kode","102":"Link berita yang dibagikan tampil sebagai kartu bergambar di WhatsApp","103":"Statis di Vercel: cepat, rapi di HP dan desktop, dan tanpa server yang harus dirawat","104":"Dipesan 2 klien","105":"Halaman admin berita","106":"Kontak via WhatsApp","107":"Aplikasi desktop offline (Electron dan SQLite) untuk mencatat akun karakter yang dijual, dengan harga beli dan jual serta rekap bulanan nilai stok dan pendapatan.","108":"Dua peran, admin dan staf, ditegakkan di main process, bukan sekadar disembunyikan di UI","109":"Entri staf berstatus pending sampai diverifikasi admin; hanya item terverifikasi yang bisa ditandai terjual","110":"Password pengguna di-hash dengan scrypt; kredensial akun yang tersimpan dienkripsi dengan keystore sistem operasi","111":"GitHub Actions membangun installer Windows dan Mac","112":"Akses berbasis peran","113":"Aplikasi desktop diserahkan ke klien","114":"Proyek lainnya","115":"Proyek yang lebih kecil, website klien, dan eksperimen.","116":"Platform Ujian Online","117":"Ujian tetap di Google Forms sementara halaman ujian mencatat saat peserta pindah tab; pelanggaran kedua mengunci ujian. Dipakai di 10+ ujian.","118":"Demo langsung &rarr;","119":"Toko online batik dan tenun untuk badan usaha milik desa, dengan pemesanan lewat WhatsApp. Live selama 3 tahun; hak cipta tercatat No. 001598305 (salah satu dari enam pencipta).","120":"Hosting dan domain sudah kedaluwarsa","121":"Pencatatan kas masuk dan keluar kantor dengan peran admin, kasir, dan viewer, laporan bulanan, audit trail, pembatasan percobaan login, dan REST API JSON.","122":"Tangkapan layar &rarr;","123":"CLI Rust yang membaca log nginx atau SSH dan menandai IP yang mengirim lonjakan request atau gagal login, memakai sliding window per IP. Nol dependensi.","124":"Keamanan","125":"API klaim flash sale dengan Go: PostgreSQL untuk klaim atomik, MongoDB untuk log event. Sudah diuji race.","126":"Tanya jawab OWASP dengan retrieval-augmented generation, memakai FastAPI, ChromaDB, dan pelacakan MLflow.","127":"Workflow n8n self-hosted yang memverifikasi webhook pesanan HMAC-SHA256, meringkas pesanan valid dengan LLM (Claude API), dan mengirim alert lewat Telegram. Tanda tangan yang salah mendapat 401.","128":"Agen AI self-hosted di Telegram dengan akses khusus pairing, sehingga hanya akun yang disetujui yang bisa berinteraksi.","129":"Dasbor Inventaris","130":"REST API Node.js/Express dengan frontend React: CRUD produk, penyesuaian stok, transaksi, dan statistik langsung.","131":"Akses QR CCTV Biliar","132":"Proof of concept: akses lewat kode QR dengan token berbatas waktu dan pemutusan otomatis untuk siaran CCTV langsung di meja biliar.","133":"Mau lihat kode lainnya? Telusuri semua repositori di <a class=\"proj-link\" href=\"https://github.com/ansrazm\" target=\"_blank\" rel=\"noopener\">github.com/ansrazm &rarr;</a>","134":"Surat Pencatatan Ciptaan (Hak Cipta), Website BUMDesa Langgam Sako, No. 001598305 <span class=\"cert-issuer\">Kementerian Hukum RI</span>","135":"Prediksi TOEFL, skor 563","136":"Studi Mandiri — RHCSA / IBM AI &amp; Cybersecurity <span class=\"cert-issuer\">MSIB Kampus Merdeka</span>","137":"Tampilkan 7 lainnya","138":"Sarjana Teknik — Teknik Informatika · IPK 3,52/4,00","139":"Ijazah SMA — IPA","140":"Mari bekerja sama","141":"Tersedia untuk pekerjaan freelance di pengembangan web, asesmen keamanan siber, dan proyek machine learning.","142":"Atau kirim email ke <a href=\"mailto:ansrazm7@gmail.com\">ansrazm7@gmail.com</a>.","143":"Agu 2023 — Sekarang","144":"Des 2024 — Sekarang","145":"Agu 2023 — Des 2023","146":"Mei 2026","147":"Des 2025","148":"Des 2023","149":"Okt 2024","150":"Okt 2023"};
+  const ATTR={"Nomadia storefront home page":"Beranda toko Nomadia","Dragon Store homepage — Point Blank top-up and character store":"Beranda Dragon Store — top-up dan toko karakter Point Blank","StockFlow products screen":"Layar produk StockFlow","TRACK-PUS staff dashboard":"Dasbor staf TRACK-PUS","Taqiyuddin Amri profile website":"Website profil Taqiyuddin Amri","DB Char desktop app — character data table":"Aplikasi desktop DB Char — tabel data karakter","Azzam, back to top":"Azzam, kembali ke atas","GitHub profile, opens in a new tab":"Profil GitHub, buka di tab baru","Visit azmcode, my freelance studio (opens in a new tab)":"Kunjungi azmcode, studio freelance saya (buka di tab baru)","Language":"Bahasa","https://wa.me/6289531301164?text=Hi%20Azzam%2C%20I%20found%20you%20via%20your%20portfolio.":"https://wa.me/6289531301164?text=Halo%20Azzam%2C%20saya%20menemukan%20Anda%20lewat%20portofolio%20Anda.","mailto:ansrazm7@gmail.com?subject=Hello%20Azzam":"mailto:ansrazm7@gmail.com?subject=Halo%20Azzam","Journal paper title page — Explainable Machine Learning for DDoS Attack Detection with Physical Network Validation":"Halaman judul paper jurnal — Explainable Machine Learning for DDoS Attack Detection with Physical Network Validation"};
+  const META={"title":"Azzam Anshori — Full‑Stack Developer, Otomasi & Keamanan","desc":"Portofolio Azzam Anshori — pengembangan full-stack, API dan otomasi, machine learning terapan, dan keamanan siber.","ogdesc":"Pengembangan full-stack, API dan otomasi, machine learning terapan, dan keamanan siber. Terbuka untuk bekerja."};
+  const UI={
+    en:{expand:'Expand all',collapse:'Collapse all',openMenu:'Open menu',closeMenu:'Close menu'},
+    id:{expand:'Buka semua',collapse:'Tutup semua',openMenu:'Buka menu',closeMenu:'Tutup menu'}
+  };
+  const $$=(q)=>[...document.querySelectorAll(q)];
+  const nodes=$$('[data-i]').map(el=>({el,k:el.dataset.i,en:el.innerHTML}));
+  const attrs=[];
+  $$('[alt],[aria-label],[href]').forEach(el=>['alt','aria-label','href'].forEach(n=>{
+    const v=el.getAttribute(n); if(v!==null&&ATTR[v]) attrs.push({el,n,en:v,id:ATTR[v]});
+  }));
+  const metaSel={title:['meta[property="og:title"]','meta[name="twitter:title"]'],
+                 desc:['meta[name="description"]','meta[name="twitter:description"]'],
+                 ogdesc:['meta[property="og:description"]']};
+  const metas=[];
+  Object.keys(metaSel).forEach(k=>metaSel[k].forEach(q=>{const m=document.querySelector(q);if(m)metas.push({m,k,en:m.getAttribute('content')});}));
+  const title0=document.title;
+  const btns=$$('.lang button');
+  let lang='en';
+
+  function apply(l){
+    lang=l;
+    document.documentElement.lang=l;
+    nodes.forEach(n=>{n.el.innerHTML=l==='id'?ID[n.k]:n.en;});
+    attrs.forEach(a=>a.el.setAttribute(a.n,l==='id'?a.id:a.en));
+    metas.forEach(x=>x.m.setAttribute('content',l==='id'?META[x.k]:x.en));
+    document.title=l==='id'?META.title:title0;
+    btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+    window.dispatchEvent(new Event('langchange'));
+  }
+  function detect(){
+    try{const q=new URLSearchParams(location.search).get('lang');if(q==='id'||q==='en')return q;}catch(e){}
+    try{const s=localStorage.getItem(KEY);if(s==='id'||s==='en')return s;}catch(e){}
+    return /^id\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')?'id':'en';
+  }
+  window.azm={lang:()=>lang,t:k=>UI[lang][k]};
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    const l=b.dataset.lang; if(l===lang)return;
+    try{localStorage.setItem(KEY,l);}catch(e){}
+    apply(l);
+  }));
+  const first=detect();
+  if(first==='id')apply('id');
+})();
+</script>
+<script>
+  const LINES={
+    en:[
+      {p:'whoami', o:'azzam_anshori'},
+      {p:'cat role.txt', o:'Full-Stack Dev — APIs, Automation, ML, Security'},
+      {p:'cat location.txt', o:'Pekanbaru, Riau, Indonesia'},
+      {p:'status --check', o:'open_to_work: true'}
+    ],
+    id:[
+      {p:'whoami', o:'azzam_anshori'},
+      {p:'cat role.txt', o:'Full-Stack Dev — API, Otomasi, ML, Keamanan'},
+      {p:'cat location.txt', o:'Pekanbaru, Riau, Indonesia'},
+      {p:'status --check', o:'open_to_work: true'}
+    ]
+  };
+  const lines=()=>LINES[azm.lang()];
   const el = document.getElementById('termBody');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let run = 0;
 
   function renderStatic(){
-    el.innerHTML = lines.map(l =>
+    el.innerHTML = lines().map(l =>
       `<div class="row"><span class="prompt">$</span> ${l.p}</div><div class="row out">${l.o}</div>`
     ).join('');
   }
+  function addCursor(){
+    const cur = document.createElement('span');
+    cur.className = 'cursor';
+    el.appendChild(cur);
+  }
 
-  async function typeLine(text, container, speed){
+  async function typeLine(text, container, speed, my){
     for(let i=0;i<=text.length;i++){
+      if(my!==run) return false;
       container.textContent = text.slice(0,i);
       await new Promise(r=>setTimeout(r, speed));
     }
+    return my===run;
   }
 
-  async function animate(){
-    for(const l of lines){
+  async function animate(my){
+    for(const l of lines()){
       const promptRow = document.createElement('div');
       promptRow.className = 'row';
       const promptSpan = document.createElement('span');
@@ -985,25 +1071,28 @@
       promptRow.appendChild(promptSpan);
       promptRow.appendChild(typed);
       el.appendChild(promptRow);
-      await typeLine(l.p, typed, 28);
+      if(!await typeLine(l.p, typed, 28, my)) return;
       const outRow = document.createElement('div');
       outRow.className = 'row out';
       outRow.textContent = l.o;
       el.appendChild(outRow);
       await new Promise(r=>setTimeout(r, 260));
+      if(my!==run) return;
     }
-    const cur = document.createElement('span');
-    cur.className = 'cursor';
-    el.appendChild(cur);
+    addCursor();
   }
 
-  if(reduce){ renderStatic(); } else { animate(); }
+  if(reduce){ renderStatic(); } else { animate(run); }
+  // switching language mid-animation: show the finished terminal straight away
+  addEventListener('langchange',()=>{ run++; renderStatic(); if(!reduce) addCursor(); });
 
   /* ---------- polish: mobile nav, active link, scroll reveal ---------- */
   (()=>{
     const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
     const nav=$('#mainNav'),tg=$('#navToggle');
-    const setNav=o=>{nav.classList.toggle('open',o);tg.setAttribute('aria-expanded',o);tg.setAttribute('aria-label',o?'Close menu':'Open menu');};
+    const setNav=o=>{nav.classList.toggle('open',o);tg.setAttribute('aria-expanded',o);tg.setAttribute('aria-label',o?azm.t('closeMenu'):azm.t('openMenu'));};
+    setNav(false);
+    addEventListener('langchange',()=>setNav(nav.classList.contains('open')));
     tg.addEventListener('click',()=>setNav(!nav.classList.contains('open')));
     $$('nav a').forEach(a=>a.addEventListener('click',()=>setNav(false)));
     addEventListener('keydown',e=>{if(e.key==='Escape')setNav(false)});
@@ -1018,7 +1107,8 @@
     // expand / collapse all in a section; open everything for printing
     $$('.sec-toggle').forEach(b=>{
       const ds=()=>$$('#'+b.dataset.toggle+' details');
-      const sync=()=>{b.textContent=ds().every(d=>d.open)?'Collapse all':'Expand all';};
+      const sync=()=>{b.textContent=ds().every(d=>d.open)?azm.t('collapse'):azm.t('expand');};
+      addEventListener('langchange',sync);
       b.addEventListener('click',()=>{const o=!ds().every(d=>d.open);ds().forEach(d=>d.open=o);sync();});
       ds().forEach(d=>d.addEventListener('toggle',sync));
       sync();
