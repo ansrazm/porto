@@ -21,7 +21,8 @@
 <meta name="twitter:description" content="Full-stack development, APIs and automation, applied machine learning, and cybersecurity.">
 <meta name="twitter:image" content="https://azmporto.vercel.app/og.png">
 <meta name="theme-color" content="#0F1215">
-<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAADj0lEQVRYhcXX7VNUVRzA8e/v3Ls87MIELiqLKBM+jc4k2lTgUDLVNJKCUIqgxpP2trf9A73obTNl9SKh1gwYxfKhZnoaE5xBM5yerGYCNAhYlhlBKnCTvacXyy5Ryz6Vy3lx7/nNved87jn3/O6D8LeSmbchx7BsLyBSIbAByEAAJLALVOfj+U3g0OLxJMIPIhz3OtUxenvvLugOICtvUzWWehuR+8JiieMgwZoAcl0b/mfGB77+OXTGHN6JiLq3eDAWL5baPjZ4dUDmpr3v3o88hAOgFde8A4WPGHaH60VEdiYTnzvmcmRP9itE9iQbD1YUNChBr18KPNBEHlT8h1Qrf6+b8rbuBHEAna0Sxbdu2UxqWgppqSls3bI5ATxQUYlO+5HDBzlaZPBakUFzU11CuAiEz/soeO7K5ewufxLPmJeRUQ+Vu57ClZsbNw6g4sVFoOFQDSk2Gy3uDtwnTmEzTQ7VVceNA8iyVQ/oePCUlFS+7D6H3W6nuKwCLLjcdQ6fz0dJ2R7u3PHFjC9cAzGm2t7qXTidyzj1/nkmJ6aYvD3F6TMfkZ2dRVXlzrjw+TUQR543N9aitabVfTLYD8da29Fac6TpACISMw6g4sFLSx9m08Z1XOy+TF//jdA9H7g5SNelK2xcX8j24odixgMXECOOwPONBwBoeaf9Xwuu5Xg7AIcba2PGEUGc+UU6Fvz+gtVc/LQTv3+WEY8XNAuLgCt3BaZh8sTTtdy4ORQVBzBjwQVoqq9FRPhlcJhRzzjhyt0/Z1lbWED9wb289PIrUXEBJGd1kY6GZzgcXLn0IZZlUbKjkunpmbCrPT09jZ4LZzFtJqWPVzH12+8R8VAaRsJBqNtfTWaGg7aODxbFAWZmfHR0niXDYWffsxVRcST4JIyAK6VofG4ffr/Fu22no+a5+0Qns34/zfX7Mc1Q92FxmLuASO/zsh0lFKzJ5+PPvmBoeCQiDjAy6uGTz7vIX+XisdLiiLgAZrSPiTHPOF/1fsurr7dExYPx0TdaWZnjxDPmjYiDIMvXbNOL4fG+WGK55/+MFYGfhiXBgdtKhGtLhCNIn9Ki3UuDA0qfEagxVhT0X0XYllRcZEIbep2Ck34sqRHEm0TcEnTDr9d7bikA71Bvv6X8jyJ8n4yRC7pq8Kee8wBGsI/pCc+tP9bmveWYlmElZCGSCaT/T/iUwHco3tQG9UM/9nwTbP4X0LEFa9TeM0YAAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -77,6 +78,8 @@
   }
   .navrow .name{font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;text-decoration:none;}
   .navrow .mark{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;background:var(--accent-soft);border:1px solid rgba(201,162,39,.45);color:var(--accent);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;}
+  .navrow .mark-logo{height:24px;width:auto;display:block;border-radius:6px;background:#070809;padding:3px 6px;flex:none;}
+  @media (min-width:821px) and (max-width:1100px){.navrow nav ul{gap:16px;}.navrow .name{margin-right:14px;}}
   .navrow .name .dim{color:var(--text-dim);}
   nav ul{list-style:none;display:flex;gap:28px;margin:0;padding:0;}
   nav a{font-size:14px;color:var(--text-muted);text-decoration:none;transition:color .15s;}
@@ -373,7 +376,7 @@
 
 <header>
   <div class="navrow">
-    <a class="name" href="#top" aria-label="Azzam, back to top"><span class="mark" aria-hidden="true">A</span><span>azzam<span class="dim">.dev</span></span></a>
+    <a class="name" href="#top" aria-label="Azzam, back to top"><img class="mark-logo" src="assets/logo.webp" width="60" height="24" alt="" aria-hidden="true"><span>azzam<span class="dim">.dev</span></span></a>
     <nav id="mainNav">
       <ul>
         <li><a href="#about">About</a></li>
