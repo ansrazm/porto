@@ -262,6 +262,34 @@
   .proj-title-link{color:inherit;text-decoration:none;}
   .proj-title-link:hover,.proj-card:hover .proj-title-link{color:var(--accent);}
   .proj-img-link:focus-visible,.proj-title-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  /* collapsible experience + skills */
+  details.tl-item>summary,details.skill-group>summary{list-style:none;cursor:pointer;position:relative;padding-right:34px;border-radius:6px;}
+  details>summary::-webkit-details-marker{display:none;}
+  details>summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+  .chev{position:absolute;right:4px;top:6px;width:22px;height:22px;border:1px solid var(--border);border-radius:50%;transition:transform .25s,border-color .2s,background .2s;}
+  .chev::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;border-right:1.5px solid var(--text-muted);border-bottom:1.5px solid var(--text-muted);transform:translate(-50%,-70%) rotate(45deg);transition:border-color .2s;}
+  details[open]>summary .chev{transform:rotate(180deg);border-color:rgba(201,162,39,.5);background:var(--accent-soft);}
+  details[open]>summary .chev::before{border-color:var(--accent);}
+  details>summary:hover .chev{border-color:rgba(201,162,39,.5);}
+  details.tl-item>summary .tl-head{margin-bottom:4px;}
+  details.tl-item>summary .tl-meta{margin-bottom:0;}
+  details.tl-item[open]>summary .tl-meta{margin-bottom:8px;}
+  details.tl-item>summary:hover .tl-role{color:var(--accent);}
+  details.tl-item>ul{margin-top:2px;}
+  details.skill-group{display:block;}
+  details.skill-group>summary{display:flex;align-items:center;gap:12px;}
+  details.skill-group>summary h3{line-height:1.5;margin:0;}
+  details.skill-group>summary:hover h3{color:var(--accent);}
+  details.skill-group .cnt{font-size:12px;color:var(--text-dim);border:1px solid var(--border-soft);border-radius:999px;padding:1px 8px;}
+  details.skill-group>summary .chev{top:50%;margin-top:-11px;}
+  details.skill-group[open]>.tag-row{margin-top:14px;}
+  details[open]>ul,details[open]>.tag-row{animation:dtlIn .25s ease-out;}
+  @keyframes dtlIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+  .section-head:has(.sec-toggle){display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .sec-toggle{margin-left:auto;background:none;border:1px solid var(--border);color:var(--text-muted);font:inherit;font-size:12.5px;padding:5px 12px;border-radius:999px;cursor:pointer;transition:color .2s,border-color .2s;}
+  .sec-toggle:hover{color:var(--accent);border-color:rgba(201,162,39,.5);}
+  @media (prefers-reduced-motion:reduce){details[open]>ul,details[open]>.tag-row{animation:none;}.chev,.chev::before{transition:none;}}
+  @media print{.sec-toggle{display:none;}}
   /* tech stack marquee */
   .stack{padding:34px 0 8px;border-top:1px solid var(--border-soft);}
   .stack-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px;}
@@ -473,53 +501,66 @@
   <section id="experience">
     <div class="section-head">
       <h2>Experience</h2>
+      <button type="button" class="sec-toggle" data-toggle="experience" aria-controls="experience">Expand all</button>
     </div>
     <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-head">
+      <details class="tl-item" open>
+        <summary>
+          <div class="tl-head">
           <span class="tl-role">Freelance Full‑Stack Developer</span>
           <span class="tl-dates mono">Aug 2023 — Present</span>
         </div>
-        <div class="tl-meta">Independent · Pekanbaru, Riau</div>
+          <div class="tl-meta">Independent · Pekanbaru, Riau</div>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
         <ul>
           <li>Build, deploy, and maintain client web systems end to end, including hosting and custom domain setup, a production online store (Dragon Store), a profile website for a chartered accountant (Taqiyuddin Amri), and an online store for a village‑owned enterprise (BUMDes Langgam Sako)</li>
           <li>Design REST APIs and integrate them with frontend services; debug and fix production issues</li>
           <li>Apply rate limiting, webhook signature verification, upload validation, server‑side sessions, and automated tests</li>
         </ul>
-      </div>
-      <div class="tl-item">
-        <div class="tl-head">
+      </details>
+      <details class="tl-item">
+        <summary>
+          <div class="tl-head">
           <span class="tl-role">IT Support / Accountant Assistant</span>
           <span class="tl-dates mono">Dec 2024 — Present</span>
         </div>
-        <div class="tl-meta">PT. Eriadi Fatkhur Rokhman · Pekanbaru, Riau · Intern, then project‑based / on call</div>
+          <div class="tl-meta">PT. Eriadi Fatkhur Rokhman · Pekanbaru, Riau · Intern, then project‑based / on call</div>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
         <ul>
           <li>Supported accounting workflows, including drafting SOPs and SPs for a city‑level government project</li>
           <li>Developed draft company websites (not yet deployed)</li>
           <li>Conducted security assessments on internal web applications, identifying and documenting 10+ vulnerabilities aligned with OWASP Top 10 standards</li>
           <li>Served in a company secretary capacity</li>
         </ul>
-      </div>
-      <div class="tl-item">
-        <div class="tl-head">
+      </details>
+      <details class="tl-item">
+        <summary>
+          <div class="tl-head">
           <span class="tl-role">Technician Intern</span>
           <span class="tl-dates mono">Jan 2024 — Feb 2024</span>
         </div>
-        <div class="tl-meta">PT Triguna Akses Teknologi · Pekanbaru, Riau</div>
+          <div class="tl-meta">PT Triguna Akses Teknologi · Pekanbaru, Riau</div>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
         <ul>
           <li>Worked across radio access and telecom infrastructure services, including IT device installation and network repair</li>
         </ul>
-      </div>
-      <div class="tl-item">
-        <div class="tl-head">
+      </details>
+      <details class="tl-item">
+        <summary>
+          <div class="tl-head">
           <span class="tl-role">Independent Study — RHCSA / IBM AI &amp; Cybersecurity</span>
           <span class="tl-dates mono">Aug 2023 — Dec 2023</span>
         </div>
-        <div class="tl-meta">Infinite Learning Indonesia (MSIB Kampus Merdeka) · Batam</div>
+          <div class="tl-meta">Infinite Learning Indonesia (MSIB Kampus Merdeka) · Batam</div>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
         <ul>
           <li>Certified independent study program on Red Hat Certified System Administrator, IBM AI &amp; Cybersecurity</li>
         </ul>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -527,9 +568,10 @@
   <section id="skills">
     <div class="section-head">
       <h2>Skills</h2>
+      <button type="button" class="sec-toggle" data-toggle="skills" aria-controls="skills">Expand all</button>
     </div>
-    <div class="skill-group">
-      <h3>Security &amp; Networking</h3>
+    <details class="skill-group">
+      <summary><h3>Security &amp; Networking</h3><span class="cnt mono">6</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="tag-row">
         <span class="tag">Network Administration</span>
         <span class="tag">Cybersecurity Monitoring</span>
@@ -538,9 +580,9 @@
         <span class="tag">Red Hat Enterprise Linux</span>
         <span class="tag">Vulnerability Assessment</span>
       </div>
-    </div>
-    <div class="skill-group">
-      <h3>Machine Learning &amp; Data</h3>
+    </details>
+    <details class="skill-group">
+      <summary><h3>Machine Learning &amp; Data</h3><span class="cnt mono">9</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="tag-row">
         <span class="tag">Python</span>
         <span class="tag">Scikit‑Learn</span>
@@ -552,9 +594,9 @@
         <span class="tag">PyTorch</span>
         <span class="tag">TensorFlow / Keras</span>
       </div>
-    </div>
-    <div class="skill-group">
-      <h3>Web &amp; Backend</h3>
+    </details>
+    <details class="skill-group">
+      <summary><h3>Web &amp; Backend</h3><span class="cnt mono">19</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="tag-row">
         <span class="tag">Node.js</span>
         <span class="tag">Express</span>
@@ -576,9 +618,9 @@
         <span class="tag">WordPress</span>
         <span class="tag">WooCommerce</span>
       </div>
-    </div>
-    <div class="skill-group">
-      <h3>AI &amp; Automation</h3>
+    </details>
+    <details class="skill-group">
+      <summary><h3>AI &amp; Automation</h3><span class="cnt mono">5</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="tag-row">
         <span class="tag">LLM APIs (Claude, OpenAI, Gemini)</span>
         <span class="tag">n8n</span>
@@ -586,7 +628,7 @@
         <span class="tag">Ollama</span>
         <span class="tag">IBM Watson Assistant</span>
       </div>
-    </div>
+    </details>
   </section>
 
   <!-- PROJECTS -->
@@ -972,6 +1014,16 @@
       if(e.isIntersecting){links.forEach(a=>a.classList.remove('active'));const a=links.get(e.target.id);if(a)a.classList.add('active');}
     }),{rootMargin:'-45% 0px -50% 0px'});
     $$('main section[id]').forEach(s=>so.observe(s));
+
+    // expand / collapse all in a section; open everything for printing
+    $$('.sec-toggle').forEach(b=>{
+      const ds=()=>$$('#'+b.dataset.toggle+' details');
+      const sync=()=>{b.textContent=ds().every(d=>d.open)?'Collapse all':'Expand all';};
+      b.addEventListener('click',()=>{const o=!ds().every(d=>d.open);ds().forEach(d=>d.open=o);sync();});
+      ds().forEach(d=>d.addEventListener('toggle',sync));
+      sync();
+    });
+    addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
 
     if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     document.documentElement.classList.add('js');
